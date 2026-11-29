@@ -1,4 +1,5 @@
-import {revealBusinessContact,emailRevealReady} from "./business-email-reveal.js";
+import {revealBusinessContact,emailRevealReady,loadCurrentPrivateContacts} from "./business-email-reveal.js";
+import {installResearch} from "./researched-phones.js";
 // Dedicated contact API for a static-asset Cloudflare Worker.
 // Customer details are never placed in URLs or logged.
 const DESTINATION = "david@americafirst.co.nz";
@@ -85,13 +86,14 @@ export async function contactAPI(request,env){
 }
 export default {async fetch(request,env){
   const path=new URL(request.url).pathname;
+  if(path==="/api/gardeners/phone-research-release")return installResearch(request,env,loadCurrentPrivateContacts);
   if(path==="/api/gardeners/phones")return reply(410,{error:"contact_verification_required"});
   if(path==="/api/gardeners/email/config"||path==="/api/gardeners/contact/config"){
     if(request.method!=="GET")return reply(405,{error:"Method not allowed."});
     return reply(200,emailRevealReady(env)?
       {enabled:true,siteKey:env.TURNSTILE_SITE_KEY}:{enabled:false});
   }
-  if(/^\/api\/gardeners\/(?:afnz-\d{13}|kiwi-jims-mowing-new-zealand)\/(?:contact|email)$/.test(path))
+  if(/^\/api\/gardeners\/(?:afnz-\d{13}|kiwi-[a-z0-9-]{1,120})\/(?:contact|email)$/.test(path))
     return revealBusinessContact(request,env);
   if(path==="/api/contact"||path==="/api/contact/config")return contactAPI(request,env);
   return env.ASSETS.fetch(request);

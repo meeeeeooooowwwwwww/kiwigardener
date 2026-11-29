@@ -184,6 +184,7 @@ export async function loadGridEaterPublicGardeners({readFile,fetchImpl=fetch,fee
 const distinct=(items)=>[...new Set(items)].sort((a,b)=>a.localeCompare(b,"en-NZ"));
 const humanDate=(stamp)=>new Date(stamp).toLocaleDateString("en-NZ",{year:"numeric",month:"short",day:"numeric",timeZone:"Pacific/Auckland"});
 
+import {researchedPhoneIds} from "./researched-phones.js";
 export function addGardenerDirectoryPages({esc,a,articleHero,layout,files,baseTrail,TEL_URL,PHONE,ENQUIRY_URL,contactableIds,independentProviders=[]},feed){
   const records=feed.records;
   const provisionalCount=records.filter(r=>r.services.every(x=>x.basis===PROVISIONAL_CATEGORY_BASIS)).length;
@@ -273,7 +274,7 @@ export function addGardenerDirectoryPages({esc,a,articleHero,layout,files,baseTr
       (supplier&&r.publicLocations.length?'<section><h2>Verified shop or nursery locations</h2><p>These premises locations do not imply any delivery territory or on-site gardening service.</p>'+proofList(r.publicLocations,"area")+'</section>':'')+
       (provisionalCategory&&r.serviceAreas.length===0&&(!supplier||r.publicLocations.length===0)?
         '<section><h2>Operating area not confirmed</h2><p>No independently established service, delivery or premises location has been published. Ask the business where it operates.</p></section>':'')+
-      (contactableIds&&!contactableIds.has(r.id)?
+      (contactableIds&&!contactableIds.has(r.id)&&!researchedPhoneIds.has(r.id)?
         '<section><h2>Business contact</h2><p>'+(contactPage?
           a(contactPage,'Contact this business on its website'):
           'Kiwi Gardeners has no confirmed direct contact for this listing.')+'</p></section>':

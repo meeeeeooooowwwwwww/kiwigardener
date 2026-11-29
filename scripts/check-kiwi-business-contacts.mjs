@@ -205,3 +205,18 @@ test("Jim's national phone requires a successful challenge",async()=>{
  assert.equal(accepted.status,200);
  assert.deepEqual(await accepted.json(),{phone:{display:"0800 454 654",telHref:"tel:+64800454654"}});
 });
+
+test("researched phones reject an invalid challenge before reading the phone release",async()=>{
+ let reads=0;
+ const env=environment({KIWI_PRIVATE_CONTACTS:{get:async()=>{reads++;return null;}}});
+ const request=()=>new Request(ROOT+"/api/gardeners/kiwi-gardening-angels-lawn-care-nelson/contact",emailReq());
+ assert.equal((await revealBusinessContact(request(),env,{fetchImpl:challenge(false)})).status,403);
+ assert.equal(reads,0);
+ assert.equal((await revealBusinessContact(request(),env,{fetchImpl:challenge()})).status,503);
+ assert.equal(reads,1);
+});
+test("an unapproved phone release cannot write to storage",async()=>{
+ const request=new Request(ROOT+"/api/gardeners/phone-research-release",{method:"POST",headers:{"content-length":"2"},body:"{}"});
+ const response=await worker.fetch(request,environment());
+ assert.equal(response.status,403);
+});
