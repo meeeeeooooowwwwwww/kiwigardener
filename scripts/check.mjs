@@ -11,6 +11,7 @@ const site = "https://kiwigardeners.com";
 const xml = await readFile("dist/sitemap.xml","utf8");
 const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]);
 const errors=[];
+import {researchedPhoneIds} from "../src/researched-phones.js";
 const styles=await readFile("dist/assets/styles.css");
 const expectedStyleHash=createHash("sha256").update(styles).digest("hex").slice(0,12);
 const expectedStyleUrl="/assets/styles."+expectedStyleHash+".css";
@@ -112,7 +113,7 @@ for(const url of gardenerProfileUrls){
     assert.ok(provider&&profile.includes('href="'+provider.url+'"')&&gardenerHub.includes('data-directory-id="kiwi-'+provider.slug+'"'),"Missing provider or contact link: "+path);
     continue;
   }
-  assert.equal(profile.includes("data-reveal-email"),CONTACTABLE_IDS.includes("afnz-"+id),"Unexpected contact control: "+path);
+  assert.equal(profile.includes("data-reveal-email"),CONTACTABLE_IDS.includes("afnz-"+id)||researchedPhoneIds.has("afnz-"+id),"Unexpected contact control: "+path);
 }
 const gardenerSearchJs=await readFile("dist/assets/gardener-search.js","utf8");
 assert.ok(gardenerSearchJs.includes("URLSearchParams")&&gardenerSearchJs.includes("[data-gardener-card]"),"Offline-friendly search script contract missing");

@@ -1,6 +1,7 @@
 import {directoryFilterLinks} from "./gardener-search-links.mjs";
 import providers from "./independent-garden-providers.json" with {type:"json"};
 
+import {researchedPhoneIds} from "./researched-phones.js";
 export {providers};
 
 export function addProviderProfiles({esc, a, articleHero, layout, files}, rows, trail, gridRecords) {
@@ -32,7 +33,7 @@ export function addProviderProfiles({esc, a, articleHero, layout, files}, rows, 
       type:"WebPage", trail:profileTrail, indexable:true,
       content:articleHero(label, name, summary, profileTrail, {compact:true})+
         '<section class="section provider-profile"><div class="container provider-profile-layout"><aside class="provider-contact" aria-label="Business contact"><h2>Contact '+esc(name)+'</h2>'+
-        (slug==="jims-mowing-new-zealand"?'<div class="gardener-email-reveal" data-business-id="kiwi-jims-mowing-new-zealand"><button type="button" class="button" data-reveal-email style="display:none">Show business phone number</button><p role="status" aria-live="polite" data-reveal-status></p><div data-turnstile-container></div><div data-contact-details></div></div>':'')+
+        (researchedPhoneIds.has("kiwi-"+slug)?'<div class="gardener-email-reveal" data-business-id="kiwi-'+esc(slug)+'"><button type="button" class="button" data-reveal-email style="display:none">Show business phone number</button><p role="status" aria-live="polite" data-reveal-status></p><div data-turnstile-container></div><div data-contact-details></div></div>':'')+
         a(url,"Visit business website","provider-website")+'</aside><article class="prose">'+
         '<h2>'+areaLabel+'</h2><p>'+directoryFilterLinks(a,"area",areas)+'</p>'+
         '<h2>'+(supplier?'Products':'Services')+'</h2><p>'+directoryFilterLinks(a,"q",services)+'</p>'+

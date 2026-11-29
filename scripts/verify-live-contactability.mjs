@@ -14,7 +14,8 @@ async function get(url,status=200,accept="text/html"){
 }
 const source=verifySource(await get(GRID,200,"application/json"));
 const selected=selectApprovedDirectory(source);
-const accepted=new Set(CONTACTABLE_IDS);
+import {researchedPhoneIds} from "../src/researched-phones.js";
+const accepted=new Set([...CONTACTABLE_IDS,...[...researchedPhoneIds].filter(id=>id.startsWith("afnz-"))]);
 const listingOnly=source.records.filter(r=>!accepted.has(r.id));
 const [hubRaw,siteRaw,statusRaw,phonesRaw,configRaw]=await Promise.all([
  get(SITE+"/gardeners/"),get(SITE+"/sitemap.xml",200,"application/xml"),

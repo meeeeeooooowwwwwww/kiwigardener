@@ -3,6 +3,7 @@
  */
 import {CONTACT_RELEASE_ID,CONTACT_SOURCE_SHA,CONTACT_SNAPSHOT_SHA,CONTACT_SNAPSHOT_BYTES,
  CONTACT_VISIBLE_IDS_SHA,CONTACT_VISIBLE_COUNT,CONTACT_PHONE_COUNT,CONTACT_EMAIL_COUNT} from "./gardener-contact-snapshot.js";
+import {researchPhone,researchedPhoneIds} from "./researched-phones.js";
 const headers={"content-type":"application/json; charset=utf-8","cache-control":"private, no-store, max-age=0","x-content-type-options":"nosniff","x-robots-tag":"noindex, nofollow, noarchive"};
 const json=(status,data)=>new Response(JSON.stringify(data),{status,headers});
 const RELEASE=/^kg-[a-z0-9._-]{8,94}$/;
@@ -32,7 +33,7 @@ export function emailRevealReady(env){
    env.KIWI_PRIVATE_CONTACTS?.get&&env.ASSETS?.fetch&&env.BUSINESS_EMAIL_REVEAL_ENABLED==="true");
 }
 export async function loadCurrentPrivateContacts(url,env){
- let releaseId,visibleIds,versioned=false;
+ let releaseId,visibleIds,publishedIds,versioned=false;
  try{
    const result=await env.ASSETS.fetch(new Request(
      new URL("/assets/gardener-directory-status.json",url.origin),{
@@ -50,6 +51,7 @@ export async function loadCurrentPrivateContacts(url,env){
       status.publishedBusinessIds.some(id=>typeof id!=="string"||!/^afnz-\d{13}$/.test(id)))
       return {ok:false,status:503};
    visibleIds=new Set(status.publishedBusinessIds);
+   publishedIds=visibleIds;
    releaseId=status.releaseId;
    if(releaseId===CONTACT_RELEASE_ID){
      versioned=true;
@@ -77,12 +79,12 @@ export async function loadCurrentPrivateContacts(url,env){
    // Contact access is limited to businesses currently published by Kiwi.
    // Keep values in the existing private binding and retain Turnstile.
    const filter=map=>Object.fromEntries(Object.entries(map).filter(([id])=>visibleIds.has(id)));
-   return {ok:true,data:{...data,phones:filter(data.phones),emails:filter(data.emails)},releaseId,visibleIds};
+   return {ok:true,data:{...data,phones:filter(data.phones),emails:filter(data.emails)},releaseId,visibleIds,publishedIds};
  }catch{return {ok:false,status:503};}
 }
 export async function revealBusinessContact(request,env,{fetchImpl=fetch}={}){
  const url=new URL(request.url);
- const path=url.pathname.match(/^\/api\/gardeners\/(afnz-\d{13}|kiwi-jims-mowing-new-zealand)\/(?:contact|email)$/);
+ const path=url.pathname.match(/^\/api\/gardeners\/(afnz-\d{13}|kiwi-[a-z0-9-]{1,120})\/(?:contact|email)$/);
  if(!path)return json(404,{error:"not_found"});
  if(request.method!=="POST")return json(405,{error:"method_not_allowed"});
  if(!emailRevealReady(env))return json(503,{error:"not_configured"});
@@ -119,10 +121,24 @@ export async function revealBusinessContact(request,env,{fetchImpl=fetch}={}){
  // National enquiries as published at https://jimsmowing.co.nz/locations/
  if(path[1]==="kiwi-jims-mowing-new-zealand")
    return json(200,{phone:normaliseProtectedPhone("0800 454 654")});
+ const id=path[1];
+ const researched=researchedPhoneIds.has(id);
+ async function readResearch(){
+   try{return normaliseProtectedPhone(await researchPhone(env.KIWI_PRIVATE_CONTACTS,id));}
+   catch{return null;}
+ }
+ if(id.startsWith("kiwi-")){
+   if(!researched)return json(404,{error:"business_contact_not_available"});
+   const phone=await readResearch();
+   return phone?json(200,{phone}):json(503,{error:"business_contact_unavailable"});
+ }
  const contact=await loadCurrentPrivateContacts(url,env);
  if(!contact.ok)return json(contact.status,{error:"business_email_not_available"});
  const {data:privateData,releaseId,visibleIds}=contact;
- const id=path[1];
+ if(!visibleIds?.has(id)&&researched&&contact.publishedIds.has(id)){
+   const phone=await readResearch();
+   return phone?json(200,{phone}):json(503,{error:"business_contact_unavailable"});
+ }
  if(!visibleIds?.has(id))return json(404,{error:"business_contact_not_available"});
  const raw=privateData.phones[id],email=privateData.emails[id];
  const result={};
@@ -130,6 +146,10 @@ export async function revealBusinessContact(request,env,{fetchImpl=fetch}={}){
   const phone=normaliseProtectedPhone(raw);
   if(!phone)return json(503,{error:"business_contact_not_available"});
   result.phone=phone;
+ }
+ if(!result.phone&&researched){
+   const phone=await readResearch();
+   if(phone)result.phone=phone;
  }
  if(email!==undefined){
   if(typeof email!=="string"||email.length>254||!EMAIL.test(email))return json(503,{error:"business_contact_not_available"});

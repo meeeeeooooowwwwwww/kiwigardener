@@ -9,7 +9,7 @@
  const output=mount.querySelector("[data-contact-details]");
  if(!output)return;
  const id=mount.getAttribute("data-business-id");
- if(id!=="kiwi-jims-mowing-new-zealand"&&!/^afnz-\d{13}$/.test(id||""))return;
+ if(!/^(?:kiwi-[a-z0-9-]{1,120}|afnz-\d{13})$/.test(id||""))return;
  let config;
  try{
   const r=await fetch("/api/gardeners/contact/config",{cache:"no-store",credentials:"omit"});
