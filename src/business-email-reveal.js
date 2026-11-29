@@ -53,6 +53,12 @@ export async function loadCurrentPrivateContacts(url,env){
    releaseId=status.releaseId;
    if(releaseId===CONTACT_RELEASE_ID){
      versioned=true;
+     if(status.contactableBusinessIds!==undefined){
+       const contactable=status.contactableBusinessIds;
+       if(!Array.isArray(contactable)||contactable.length!==CONTACT_VISIBLE_COUNT||
+          contactable.some(id=>!visibleIds.has(id)))return {ok:false,status:503};
+       visibleIds=new Set(contactable);
+     }
      if(status.contactSnapshotSha256!==CONTACT_SNAPSHOT_SHA||status.sourceSha256!==CONTACT_SOURCE_SHA||
         visibleIds.size!==CONTACT_VISIBLE_COUNT||await sha256Hex(new TextEncoder().encode([...visibleIds].sort().join("\n")+"\n"))!==CONTACT_VISIBLE_IDS_SHA)
        return {ok:false,status:503};

@@ -171,15 +171,17 @@ test("immutable private snapshot validates exact bytes, source, counts and visib
 });
 test("current release refuses an unpinned legacy snapshot and mismatched visibility before R2 access",async()=>{
  const {CONTACT_RELEASE_ID,CONTACT_SOURCE_SHA,CONTACT_SNAPSHOT_SHA}=await import("../src/gardener-contact-snapshot.js");
- const {PUBLISHED_IDS}=await import("../src/gardener-contactability.mjs");
+ const {CONTACTABLE_IDS}=await import("../src/gardener-contactability.mjs");
  let seen=[];
- const correct={schemaVersion:1,source:"grideater.com",releaseId:CONTACT_RELEASE_ID,approvedForKiwi:true,publishedListings:90,publishedBusinessIds:[...PUBLISHED_IDS],contactSnapshotSha256:CONTACT_SNAPSHOT_SHA,sourceSha256:CONTACT_SOURCE_SHA};
+ const correct={schemaVersion:1,source:"grideater.com",releaseId:CONTACT_RELEASE_ID,approvedForKiwi:true,publishedListings:90,publishedBusinessIds:[...CONTACTABLE_IDS],contactSnapshotSha256:CONTACT_SNAPSHOT_SHA,sourceSha256:CONTACT_SOURCE_SHA};
  const envFor=status=>environment({ASSETS:{fetch:async()=>new Response(JSON.stringify(status))},KIWI_PRIVATE_CONTACTS:{get:async(key)=>{seen.push(key);return null;}}});
  const url=new URL(ROOT+"/api/gardeners/phones");
  assert.equal((await loadCurrentPrivateContacts(url,envFor({...correct,contactSnapshotSha256:undefined}))).status,503);
- assert.equal((await loadCurrentPrivateContacts(url,envFor({...correct,publishedBusinessIds:[...PUBLISHED_IDS.slice(1),"afnz-9429000000001"]}))).status,503);
+ assert.equal((await loadCurrentPrivateContacts(url,envFor({...correct,publishedBusinessIds:[...CONTACTABLE_IDS.slice(1),"afnz-9429000000001"]}))).status,503);
+ const expanded={...correct,publishedListings:91,publishedBusinessIds:[...CONTACTABLE_IDS,"afnz-9429000000001"],contactableBusinessIds:CONTACTABLE_IDS};
+ assert.equal((await loadCurrentPrivateContacts(url,envFor({...expanded,contactableBusinessIds:expanded.publishedBusinessIds}))).status,503);
  assert.deepEqual(seen,[]);
- assert.equal((await loadCurrentPrivateContacts(url,envFor(correct))).status,404);
+ assert.equal((await loadCurrentPrivateContacts(url,envFor(expanded))).status,404);
  assert.deepEqual(seen,[privateContactKey(CONTACT_RELEASE_ID,CONTACT_SNAPSHOT_SHA)]);
 });
 

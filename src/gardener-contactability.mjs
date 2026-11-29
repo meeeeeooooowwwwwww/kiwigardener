@@ -1,7 +1,3 @@
-// Site-owned published directory subset. Only public business identifiers
-// already present in the approved GRID feed, never private contact flags/values.
-// Current release only; a new upstream release requires a matching approved
-// contactability manifest rather than silently republishing unreviewed entries.
 import {createHash} from "node:crypto";
 import {CONTACT_RELEASE_ID,CONTACT_SOURCE_SHA,CONTACT_VISIBLE_IDS_SHA,CONTACT_VISIBLE_COUNT} from "./gardener-contact-snapshot.js";
 export const RELEASE_ID=CONTACT_RELEASE_ID;
@@ -9,8 +5,8 @@ export const SOURCE_SHA=CONTACT_SOURCE_SHA;
 export const POLICY_VERSION=1;
 export const SOURCE_COUNT=153;
 export const SOURCE_IDS_SHA="b9e83feea5e0688f3139cf5b99320f600a560af8927ac901b394357c4a874901";
-export const PUBLISHED_IDS_SHA=CONTACT_VISIBLE_IDS_SHA;
-export const PUBLISHED_IDS=Object.freeze([
+export const CONTACTABLE_IDS_SHA=CONTACT_VISIBLE_IDS_SHA;
+export const CONTACTABLE_IDS=Object.freeze([
   "afnz-9429030072053",
   "afnz-9429030118973",
   "afnz-9429030121409",
@@ -105,18 +101,17 @@ export const PUBLISHED_IDS=Object.freeze([
 const idOk=id=>typeof id==="string"&&/^afnz-\d{13}$/.test(id);
 const digest=ids=>createHash("sha256").update([...ids].sort().join("\n")+"\n").digest("hex");
 const hold=c=>{throw Error("KG_CONTACTABILITY_"+c+"_HOLD");};
-export function selectContactableDirectory(feed){
+export function selectApprovedDirectory(feed){
  if(feed?.schemaVersion!==1||feed.source!=="grideater.com"||feed.approvedForKiwi!==true||
     feed.releaseId!==RELEASE_ID||!Array.isArray(feed.records)||feed.records.length!==SOURCE_COUNT)
    hold("SOURCE_RELEASE");
  const ids=feed.records.map(r=>r.id);
  if(ids.some(x=>!idOk(x))||new Set(ids).size!==SOURCE_COUNT||digest(ids)!==SOURCE_IDS_SHA)
    hold("SOURCE_IDENTITY");
- const accepted=new Set(PUBLISHED_IDS);
- if(accepted.size!==CONTACT_VISIBLE_COUNT||PUBLISHED_IDS.some(x=>!idOk(x))||digest(PUBLISHED_IDS)!==PUBLISHED_IDS_SHA||
-    PUBLISHED_IDS.some(id=>!ids.includes(id)))hold("MANIFEST");
- const records=feed.records.filter(r=>accepted.has(r.id));
- if(records.length!==accepted.size||records.some(r=>r.status!=="published"||r.approvedForKiwi!==true||r.suppressed!==false))
+ const accepted=new Set(CONTACTABLE_IDS);
+ if(accepted.size!==CONTACT_VISIBLE_COUNT||CONTACTABLE_IDS.some(x=>!idOk(x))||digest(CONTACTABLE_IDS)!==CONTACTABLE_IDS_SHA||
+    CONTACTABLE_IDS.some(id=>!ids.includes(id)))hold("MANIFEST");
+ if(feed.records.some(r=>r.status!=="published"||r.approvedForKiwi!==true||r.suppressed!==false))
    hold("PUBLICATION");
- return {...feed,records};
+ return feed;
 }

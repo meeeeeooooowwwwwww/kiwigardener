@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import {newAreas,newGuides,images,localProfiles} from "./src/local-editorial.mjs";
 import {addPlantPages} from "./src/plant-pages.mjs";
 import {addGardenerDirectoryPages,loadGridEaterPublicGardeners} from "./src/gardener-directory.mjs";
-import {selectContactableDirectory,SOURCE_SHA as CONTACT_SOURCE_SHA} from "./src/gardener-contactability.mjs";
+import {selectApprovedDirectory,CONTACTABLE_IDS,SOURCE_SHA as CONTACT_SOURCE_SHA} from "./src/gardener-contactability.mjs";
 import {CONTACT_SNAPSHOT_SHA} from "./src/gardener-contact-snapshot.js";
 import {buildGardenDirectoryFilterData} from "./src/directory-filter-data.mjs";
 import {loadReviewedSuppliers,addReviewedSupplierPages} from "./src/reviewed-supplier-directory.mjs";
@@ -42,8 +42,7 @@ const councilImageKeys=new Set(Object.keys(councilImageAssets));
  if(gardenersFeedUrl && (upstreamGardenersSnapshot.approvedForKiwi!==true ||
     upstreamGardenersSnapshot.records.length===0))
    throw new Error("KG_DIR_02_APPROVED_REMOTE_FEED_EMPTY_OR_WITHDRAWN");
- const gardenersSnapshot=selectContactableDirectory(upstreamGardenersSnapshot);
- console.log("Kiwi contactability: "+gardenersSnapshot.records.length+" retained, "+(upstreamGardenersSnapshot.records.length-gardenersSnapshot.records.length)+" hidden");
+ const gardenersSnapshot=selectApprovedDirectory(upstreamGardenersSnapshot);
 // Stats NZ 2026 places and gardening vocabulary compiled ONCE at build time.
 const gardenerFilterData=buildGardenDirectoryFilterData();
 // Finite first-party supplier references; never infer contractor service areas.
@@ -393,7 +392,7 @@ const generateSite = function generateSite(){
   }
   // Generate the independently authored plant directory and individual species profiles.
   addPlantPages({esc,a,articleHero,layout,files,baseTrail,TEL_URL,PHONE,ENQUIRY_URL});
-  addGardenerDirectoryPages({esc,a,articleHero,layout,files,baseTrail,TEL_URL,PHONE,ENQUIRY_URL},gardenersSnapshot);
+  addGardenerDirectoryPages({esc,a,articleHero,layout,files,baseTrail,TEL_URL,PHONE,ENQUIRY_URL,contactableIds:new Set(CONTACTABLE_IDS)},gardenersSnapshot);
   files["assets/garden-directory-filter-data.json"]=JSON.stringify(gardenerFilterData);
   addReviewedSupplierPages({esc,articleHero,layout,files,baseTrail},supplierSnapshot);
   addFirstPartyServiceReferencePages({esc,articleHero,layout,files,baseTrail},serviceEditorialSnapshot);
@@ -401,6 +400,7 @@ const generateSite = function generateSite(){
     releaseId:gardenersSnapshot.releaseId,approvedForKiwi:gardenersSnapshot.approvedForKiwi,
     publishedListings:gardenersSnapshot.records.length,
     sourceSha256:CONTACT_SOURCE_SHA,contactSnapshotSha256:CONTACT_SNAPSHOT_SHA,
+    contactableBusinessIds:CONTACTABLE_IDS,
     publishedBusinessIds:gardenersSnapshot.records.map(r=>r.id)},null,2)+"\n";
   const contactPath="/contact/",contactTrail=[{name:"Home",path:"/"},{name:"Contact",path:contactPath}];
   const contactContent=articleHero("Get in touch","Tell us about your Christchurch garden","Need lawn care, hedge trimming or a garden tidy-up in eastern Christchurch, Cashmere or Beckenham? Call Dallas Timpson for a quote.",contactTrail)+`<div class="container text-layout"><article class="prose"><section class="contact-form-wrap" id="enquiry-form" hidden>

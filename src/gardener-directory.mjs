@@ -2,6 +2,20 @@ import {createHash} from "node:crypto";
 // Kiwi Gardeners read-only consumer for a separately approved GRID EATER public export.
 // No direct D1/CRM access, protected contacts or crawler work.
 // Provisional NZBN registered towns may appear with an explicit inference label.
+// Provider-published contact pages matched to the approved source identity.
+const businessContactPages=new Map([
+  ["afnz-9429030645059","https://www.wildingwoodmanagement.co.nz/contact-us/"],
+  ["afnz-9429030771116","https://evolutionlandscapes.co.nz/contact-us/"],
+  ["afnz-9429030956896","https://www.brianstreeservices.co.nz/"],
+  ["afnz-9429031195898","https://arborcoretreeservices.co.nz/contact-arborcore/"],
+  ["afnz-9429037874865","https://www.franklintrees.co.nz/"],
+  ["afnz-9429041134207","https://hollandstreeservices.co.nz/contact"],
+  ["afnz-9429041260647","https://thetreeclimbers.co.nz/contact"],
+  ["afnz-9429041880166","https://oasisgreenerysystems.co.nz/contact/"],
+  ["afnz-9429042070917","https://hardfell.co.nz/contact-us/"],
+  ["afnz-9429045991684","https://www.treelocations.co.nz/"],
+  ["afnz-9429047326903","https://www.urbanarborists.co.nz/contact"],
+]);
 const MAX_RECORDS=200;
 const MAX_BYTES=512_000;
 const ROOT_KEYS=["schemaVersion","source","releaseId","releasedAt","approvedForKiwi","records"];
@@ -168,7 +182,7 @@ export async function loadGridEaterPublicGardeners({readFile,fetchImpl=fetch,fee
 const distinct=(items)=>[...new Set(items)].sort((a,b)=>a.localeCompare(b,"en-NZ"));
 const humanDate=(stamp)=>new Date(stamp).toLocaleDateString("en-NZ",{year:"numeric",month:"short",day:"numeric",timeZone:"Pacific/Auckland"});
 
-export function addGardenerDirectoryPages({esc,a,articleHero,layout,files,baseTrail,TEL_URL,PHONE,ENQUIRY_URL},feed){
+export function addGardenerDirectoryPages({esc,a,articleHero,layout,files,baseTrail,TEL_URL,PHONE,ENQUIRY_URL,contactableIds},feed){
   const records=feed.records;
   const provisionalCount=records.filter(r=>r.services.every(x=>x.basis===PROVISIONAL_CATEGORY_BASIS)).length;
   const reviewedCount=records.length-provisionalCount;
@@ -238,6 +252,7 @@ export function addGardenerDirectoryPages({esc,a,articleHero,layout,files,baseTr
        'Evidence checked ')+humanDate(item.verifiedAt)+'</small></li>').join("")+'</ul>';
     const supplier=r.kind==="gardening_supplier";
     const provisionalCategory=r.services.every(x=>x.basis===PROVISIONAL_CATEGORY_BASIS);
+    const contactPage=businessContactPages.get(r.id);
     const profile=articleHero(provisionalCategory?"Provisional NZBN gardening listing":
       (supplier?"Verified gardening supplier":"Verified gardening service"),r.name,r.description,itemTrail)+
       '<section class="section"><div class="container gardener-profile-layout"><article class="prose">'+
@@ -254,11 +269,15 @@ export function addGardenerDirectoryPages({esc,a,articleHero,layout,files,baseTr
       (supplier&&r.publicLocations.length?'<section><h2>Verified shop or nursery locations</h2><p>These premises locations do not imply any delivery territory or on-site gardening service.</p>'+proofList(r.publicLocations)+'</section>':'')+
       (provisionalCategory&&r.serviceAreas.length===0&&(!supplier||r.publicLocations.length===0)?
         '<section><h2>Operating area not confirmed</h2><p>No independently established service, delivery or premises location has been published. Ask the business where it operates.</p></section>':'')+
+      (contactableIds&&!contactableIds.has(r.id)?
+        '<section><h2>Business contact</h2><p>'+(contactPage?
+          a(contactPage,'Contact this business on its website'):
+          'Kiwi Gardeners has no confirmed direct contact for this listing.')+'</p></section>':
       '<section><h2>Contact this business</h2><p>Complete a quick verification to reveal available contact details for this business.</p>'+
       '<div class="gardener-email-reveal" data-business-id="'+esc(r.id)+'"><button type="button" class="button secondary" data-reveal-email style="display:none">Show contact details (Turnstile)</button><p role="status" aria-live="polite" data-reveal-status></p><div data-turnstile-container></div><div data-contact-details></div></div>'+
-      '<p class="micro">Contact details require a verified Turnstile challenge and are not embedded in this page.</p></section>'+
+      '<p class="micro">Contact details require a verified Turnstile challenge and are not embedded in this page.</p></section>')+
       '<section class="gardener-source-note"><h2>Source and corrections</h2><p>This directory consumes a versioned, reviewed, public-safe GRID EATER export. Business records are maintained in GRID EATER rather than edited here. Last source release '+esc(humanDate(feed.releasedAt))+'.</p>'+
-      '<p>Is a service or service area wrong? Reveal the canonical source link above and request a correction through GRID EATER.</p></section></article>'+
+      (contactableIds&&!contactableIds.has(r.id)?'<p>'+a(r.sourcePage,'View the GRID EATER business record')+'</p>':'<p>Is a service or service area wrong? Reveal the canonical source link above and request a correction through GRID EATER.</p>')+'</section></article>'+
       '<aside class="gardener-profile-aside"><h2>More ways to explore</h2>'+
       '<p><a href="/gardeners/">Return to all gardeners ↗</a></p><p><a href="/guides/how-to-choose-a-gardener/">How to compare gardening quotes ↗</a></p><p><a href="/services/">Gardening work explained ↗</a></p></aside></div></section>';
     // Identity-safe unique metadata. The source-provisional body summaries
