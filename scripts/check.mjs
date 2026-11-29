@@ -93,7 +93,7 @@ assert.ok(filterData.keywords.some(x=>x.kind==="supplier"&&x.label==="Compost"),
 assert.ok(filterData.places.some(x=>x[0]==="Ashburton"&&x[1]==="13"),"Ashburton region missing");
 assert.ok(filterData.places.some(x=>x[0]==="Christchurch"&&x[1]==="13"),"Christchurch region missing");
 assert.ok(/src="\/assets\/gardener-search\.js\?v=20261115-fast"/.test(gardenerHub),"Client-side gardener search missing");
-assert.ok(gardenerHub.includes('href="tel:+64273406581"'),"Dallas independent contact route lost");
+assert.ok(gardenerHub.includes('href="tel:+64223150813"'),"Dallas independent contact route lost");
 assert.equal(urls.includes(site+"/gardeners/"),gardenerStatus.publishedListings>0,"Empty hub indexing mismatch");
 assert.equal(gardenerHub.includes('name="robots" content="noindex,follow"'),gardenerStatus.publishedListings===0,"Empty directory must be noindex");
 const gardenerProfileUrls=urls.filter(url=>new URL(url).pathname.startsWith("/gardeners/")&&new URL(url).pathname!=="/gardeners/");
@@ -241,9 +241,9 @@ for (const url of urls) {
   const html = await readPage(path);
   const withoutLinksOrCode=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,"")
     .replace(/<a\b[^>]*>[\s\S]*?<\/a>/gi,"").replace(/<[^>]*>/g," ");
-  if(/dallas@kiwigardeners\.com|027\s+340\s+6581/i.test(withoutLinksOrCode))fail(path+" has visible unlinked Dallas contact detail");
+  if(/dallas@kiwigardeners\.com|022\s+315\s+0813/i.test(withoutLinksOrCode))fail(path+" has visible unlinked Dallas contact detail");
   if(!html.includes('class="footer-contact"'))fail(path+" missing footer contact block");
-  if(!html.includes('href="tel:+64273406581"'))fail(path+" missing click-to-call");
+  if(!html.includes('href="tel:+64223150813"'))fail(path+" missing click-to-call");
   if(!html.includes('href="mailto:dallas@kiwigardeners.com"'))fail(path+" missing click-to-email");
 }
 for(const path of ['/areas/fendalton/','/areas/new-brighton/','/areas/huntsbury/','/guides/historic-christchurch-gardens/','/guides/native-plants-christchurch/','/guides/caring-for-christchurch-garden-plants/']){
@@ -382,7 +382,7 @@ for(const p of plants){
   if(!html.includes('class="site-footer"'))fail(url+" missing site-wide footer");
   if(!html.includes('class="site-header"'))fail(url+" missing shared navigation");
   if(!html.includes('href="mailto:dallas@kiwigardeners.com"'))fail(url+" missing linked contact email");
-  if(!html.includes('href="tel:+64273406581"'))fail(url+" missing linked contact phone");
+  if(!html.includes('href="tel:+64223150813"'))fail(url+" missing linked contact phone");
   const title=html.match(/<title>(.*?)<\/title>/)?.[1];
   const description=html.match(/<meta name="description" content="([^"]+)"/)?.[1];
   if(!title||title.length<20||title.length>90)fail(url+" bad title");

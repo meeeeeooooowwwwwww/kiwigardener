@@ -104,7 +104,7 @@ test("static renderer has an empty noindex directory, with independent Dallas co
     articleHero:(_k,title,lead)=>'<h1>'+title+'</h1><p>'+lead+'</p>',
     layout:({path,indexable,content})=>JSON.stringify({path,indexable})+"|"+content,
     files,baseTrail:[{name:"Home",path:"/"}],
-    TEL_URL:"tel:+64273406581",PHONE:"027 340 6581",
+    TEL_URL:"tel:+64223150813",PHONE:"022 315 0813",
     ENQUIRY_URL:"mailto:dallas@kiwigardeners.com"
   };
   addGardenerDirectoryPages(ctx,check({
@@ -118,7 +118,7 @@ test("static renderer has an empty noindex directory, with independent Dallas co
   assert.ok(files["gardeners/index.html"].includes('id="gardener-area-options"'));
   assert.ok(!files["gardeners/index.html"].includes('id="gardener-service"'));
 
-  assert.ok(files["gardeners/index.html"].includes('tel:+64273406581'));
+  assert.ok(files["gardeners/index.html"].includes('tel:+64223150813'));
   assert.ok(!files["gardeners/index.html"].includes('data-gardener-card'));
   assert.ok(files["gardeners/index.html"].includes("No independent directory listings"));
 });
@@ -129,7 +129,7 @@ test("one approved record creates searchable server-rendered hub and canonical-I
     articleHero:(_k,t)=>'<h1>'+esc(t)+'</h1>',
     layout:({indexable,path,content})=>'<meta data-indexable="'+indexable+'">'+path+content,
     baseTrail:[{name:"Home",path:"/"}],
-    TEL_URL:"tel:+64273406581",PHONE:"027 340 6581",
+    TEL_URL:"tel:+64223150813",PHONE:"022 315 0813",
     ENQUIRY_URL:"mailto:dallas@kiwigardeners.com"
   },check(copy()));
   assert.equal(Object.keys(files).length,2);
@@ -181,7 +181,7 @@ test("canonical GRID profile contact fallback excludes unverified websites and p
     files,esc,a:(href,text)=>'<a href="'+href+'">'+esc(text)+'</a>',
     articleHero:(_k,t)=>'<h1>'+esc(t)+'</h1>',
     layout:({content})=>content,baseTrail:[],
-    TEL_URL:"tel:+64273406581",PHONE:"027 340 6581",
+    TEL_URL:"tel:+64223150813",PHONE:"022 315 0813",
     ENQUIRY_URL:"mailto:dallas@kiwigardeners.com"
   },checked);
   const html=files["gardeners/"+record.slug+"/index.html"];
@@ -264,7 +264,7 @@ test("one approved GRID EATER release holds contractor and supplier in the SAME 
     articleHero:(_k,title)=>'<h1>'+esc(title)+'</h1>',
     layout:({path,indexable,content})=>'<meta data-indexable="'+indexable+'">'+path+content,
     baseTrail:[{name:"Home",path:"/"}],
-    TEL_URL:"tel:+64273406581",PHONE:"027 340 6581",
+    TEL_URL:"tel:+64223150813",PHONE:"022 315 0813",
     ENQUIRY_URL:"mailto:dallas@kiwigardeners.com"
   },parsed);
   assert.equal(Object.keys(files).length,3,"One index and two independently approved source profiles");
@@ -341,7 +341,7 @@ test("a registered city is searchable but displayed as an unconfirmed provisiona
     files,esc,a:(href,label)=>'<a href="'+href+'">'+label+'</a>',
     articleHero:(_k,t)=>'<h1>'+esc(t)+'</h1>',
     layout:({content})=>content,baseTrail:[{name:"Home",path:"/"}],
-    TEL_URL:"tel:+64273406581",PHONE:"027 340 6581",
+    TEL_URL:"tel:+64223150813",PHONE:"022 315 0813",
     ENQUIRY_URL:"mailto:dallas@kiwigardeners.com"
   },checked);
   const hub=files["gardeners/index.html"];
@@ -385,7 +385,7 @@ test("153-directory evidence grades remain honest and GRID-approved contact is o
   files,esc,a:(href,label)=>'<a href="'+href+'">'+esc(label)+'</a>',
   articleHero:(_k,title)=>'<h1>'+esc(title)+'</h1>',
   layout:({content})=>content,baseTrail:[],
-  TEL_URL:"tel:+64273406581",PHONE:"027 340 6581",
+  TEL_URL:"tel:+64223150813",PHONE:"022 315 0813",
   ENQUIRY_URL:"mailto:dallas@kiwigardeners.com"
  },check(v));
  const hub=files["gardeners/index.html"];

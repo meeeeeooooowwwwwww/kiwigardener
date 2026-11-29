@@ -212,7 +212,7 @@ try {
       // Homepage has a single clear contact destination, not a redundant call button.
       const call = await page.locator(".hero-side .hero-contact-method a[href^='tel:']").getAttribute("href");
       const email = await page.locator(".hero-side .hero-contact-method a[href^='mailto:']").getAttribute("href");
-      if (call !== "tel:+64273406581") failures.push("Homepage contact-card phone link not configured");
+      if (call !== "tel:+64223150813") failures.push("Homepage contact-card phone link not configured");
       if (!email?.startsWith("mailto:dallas@kiwigardeners.com")) failures.push("Homepage contact-card email link not configured");
       if (!(await page.locator('.hero-action-buttons a[href="/services/"]').count())) failures.push("Homepage services button missing");
       if (await page.locator(".hero-action-buttons a[href^='tel:']").count()) failures.push("Duplicate phone button remains on homepage");

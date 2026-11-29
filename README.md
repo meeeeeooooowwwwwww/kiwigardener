@@ -54,7 +54,7 @@ Independent, Christchurch-focused gardening website. Separate from all other rep
 ## Current site (October 2026)
 - Original 48 indexable site pages plus a 331-entry plant directory: all 331 plant profiles have unique planting and maintenance notes and are indexable. All original service, area and guide pages remain.
 - Local area pages are grouped by geography. Gardening guides follow history → plants/soil → care → gardening help, with context-specific reading links.
-- Dallas Timpson is presented as the independent gardening provider. Phone calls link to `tel:+64273406581`; public email links use `dallas@kiwigardeners.com`.
+- Dallas Timpson is presented as the independent gardening provider. Phone calls link to `tel:+64223150813`; public email links use `dallas@kiwigardeners.com`.
 - Unique meta titles, descriptions, canonical URLs, accessible navigation, JSON-LD, XML sitemap and robots.txt.
 - Responsive design and Cloudflare-compatible security headers.
 - Photo-led homepage with clearly identified illustrative stock photographs and credited Wikimedia Commons photographs; contact and privacy pages.
