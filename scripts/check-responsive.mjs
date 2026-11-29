@@ -329,8 +329,10 @@ try {
   if(contactRequests!==0)failures.push("Directory search fetched protected contact details");
   await page.goBack();
   if((await visibleCards.evaluateAll(els=>els.map(e=>e.dataset.directoryId))).join()!==firstIds.join())failures.push("Browser back did not restore page one");
-  await page.getByRole("button",{name:"Page 6",exact:true}).click();
-  if(await visibleCards.count()!==15||!await page.getByRole("button",{name:"Next page",exact:true}).isDisabled())failures.push("Last page incorrect");
+  const directorySize=await page.locator("[data-gardener-card]").count();
+  const lastPage=Math.ceil(directorySize/15);
+  await page.getByRole("button",{name:"Page "+lastPage,exact:true}).click();
+  if(await visibleCards.count()!==directorySize-(lastPage-1)*15||!await page.getByRole("button",{name:"Next page",exact:true}).isDisabled())failures.push("Last page incorrect");
   await page.locator("#gardener-clear").click();
   if(page.url().includes("page=")||await visibleCards.count()!==15)failures.push("Clear did not reset pagination");
   await page.close();
