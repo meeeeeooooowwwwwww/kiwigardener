@@ -1,3 +1,4 @@
+import {providers} from "../src/independent-garden-providers.mjs";
 import {readFile, stat} from "node:fs/promises";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
@@ -39,7 +40,7 @@ assert.equal(supplierStatus.canonicalCategoryAssignmentsByThisRelease,0,"No cano
 assert.equal(supplierStatus.verifiedServiceAreaClaims,0,"No inferred supplier service areas");
 assert.equal(supplierStatus.editorialSupplierListings,2,"Expected exactly the two reviewed Canterbury suppliers");
 assert.deepEqual(supplierStatus.canonicalIds,["afnz-9429041785683","afnz-9429039092267"]);
-const expectedTotal=48+1+Object.keys(plantEditorial).length+
+const expectedTotal=providers.length+48+1+Object.keys(plantEditorial).length+
  (gardenerStatus.publishedListings?1+gardenerStatus.publishedListings:0)+
  (supplierStatus.editorialSupplierListings?1+supplierStatus.editorialSupplierListings:0)+2;
 assert.equal(urls.length,expectedTotal,"Expected existing site plus only approved directory hub and public profiles");
@@ -92,7 +93,7 @@ assert.ok(filterData.keywords.some(x=>x.kind==="service"&&x.label==="Lawn mowing
 assert.ok(filterData.keywords.some(x=>x.kind==="supplier"&&x.label==="Compost"),"Gardening supplies vocabulary absent");
 assert.ok(filterData.places.some(x=>x[0]==="Ashburton"&&x[1]==="13"),"Ashburton region missing");
 assert.ok(filterData.places.some(x=>x[0]==="Christchurch"&&x[1]==="13"),"Christchurch region missing");
-assert.ok(/src="\/assets\/gardener-search\.js\?v=20261115-fast"/.test(gardenerHub),"Client-side gardener search missing");
+assert.ok(/src="\/assets\/gardener-search\.js\?v=20261130-places"/.test(gardenerHub),"Client-side gardener search missing");
 assert.ok(gardenerHub.includes('href="tel:+64223150813"'),"Dallas independent contact route lost");
 assert.equal(urls.includes(site+"/gardeners/"),gardenerStatus.publishedListings>0,"Empty hub indexing mismatch");
 assert.equal(gardenerHub.includes('name="robots" content="noindex,follow"'),gardenerStatus.publishedListings===0,"Empty directory must be noindex");
@@ -100,13 +101,17 @@ const gardenerProfileUrls=urls.filter(url=>new URL(url).pathname.startsWith("/ga
 const cardIds=[...gardenerHub.matchAll(/data-directory-id="(afnz-\d{13})"/g)].map(m=>m[1]).sort();
 assert.deepEqual(cardIds,[...gardenerStatus.publishedBusinessIds].sort());
 assert.equal(createHash("sha256").update(cardIds.join("\n")+"\n").digest("hex"),SOURCE_IDS_SHA);
-assert.equal((gardenerHub.match(/data-gardener-card(?:\s|>)/g)||[]).length,SOURCE_COUNT,"Unexpected native directory cards");
-assert.equal(gardenerProfileUrls.length,gardenerStatus.publishedListings,"Unapproved gardener profile in sitemap");
+assert.equal((gardenerHub.match(/data-gardener-card(?:\s|>)/g)||[]).length,SOURCE_COUNT+providers.length,"Unexpected native directory cards");
+assert.equal(gardenerProfileUrls.length,gardenerStatus.totalListings,"Unapproved gardener profile in sitemap");
 for(const url of gardenerProfileUrls){
   const path=new URL(url).pathname;
   const profile=await readPage(path);
   const id=path.match(/-(\d{13})\/$/)?.[1];
-  assert.ok(id,"Missing profile NZBN");
+  if(!id){
+    const provider=providers.find(row=>path==="/gardeners/"+row.slug+"/");
+    assert.ok(provider&&profile.includes('href="'+provider.url+'"')&&gardenerHub.includes('data-directory-id="kiwi-'+provider.slug+'"'),"Missing provider or contact link: "+path);
+    continue;
+  }
   assert.equal(profile.includes("data-reveal-email"),CONTACTABLE_IDS.includes("afnz-"+id),"Unexpected contact control: "+path);
 }
 const gardenerSearchJs=await readFile("dist/assets/gardener-search.js","utf8");

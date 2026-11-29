@@ -1,3 +1,4 @@
+import {addProviderProfiles} from "./independent-garden-providers.mjs";
 import {createHash} from "node:crypto";
 // Kiwi Gardeners read-only consumer for a separately approved GRID EATER public export.
 // No direct D1/CRM access, protected contacts or crawler work.
@@ -182,10 +183,11 @@ export async function loadGridEaterPublicGardeners({readFile,fetchImpl=fetch,fee
 const distinct=(items)=>[...new Set(items)].sort((a,b)=>a.localeCompare(b,"en-NZ"));
 const humanDate=(stamp)=>new Date(stamp).toLocaleDateString("en-NZ",{year:"numeric",month:"short",day:"numeric",timeZone:"Pacific/Auckland"});
 
-export function addGardenerDirectoryPages({esc,a,articleHero,layout,files,baseTrail,TEL_URL,PHONE,ENQUIRY_URL,contactableIds},feed){
+export function addGardenerDirectoryPages({esc,a,articleHero,layout,files,baseTrail,TEL_URL,PHONE,ENQUIRY_URL,contactableIds,independentProviders=[]},feed){
   const records=feed.records;
   const provisionalCount=records.filter(r=>r.services.every(x=>x.basis===PROVISIONAL_CATEGORY_BASIS)).length;
-  const reviewedCount=records.length-provisionalCount;
+  const total=records.length+independentProviders.length;
+  const reviewedCount=total-provisionalCount;
   const path="/gardeners/";
   const trail=[...baseTrail,{name:"Gardening services and supplies",path}];
   const cards=records.map((r,index)=>{
@@ -210,13 +212,14 @@ export function addGardenerDirectoryPages({esc,a,articleHero,layout,files,baseTr
       (provisionalCategory&&!r.serviceAreas.length?'<p class="micro"><strong>Town / service area not confirmed.</strong> This business may not appear in town-filtered results until a source-backed locality is available.</p>':'')+
       '<a class="gardener-card-link" href="/gardeners/'+r.slug+'/">View '+(supplier?'supplier':'gardener')+' profile ↗</a></article>';
   }).join("");
+  const providerCards=addProviderProfiles({esc,a,articleHero,layout,files},independentProviders,trail,records);
   const house='<aside class="gardener-house" aria-label="Kiwi Gardeners own gardening service">'+
     '<div><span class="eyebrow">From Kiwi Gardeners</span><h2>Need a gardener in Christchurch?</h2>'+
     '<p>Dallas Timpson is the independent gardener behind Kiwi Gardeners. Contact him directly to discuss lawn mowing, garden maintenance and tidy-ups. Confirm your address and job when requesting a quote.</p></div>'+
     '<div class="button-row"><a class="button" href="'+TEL_URL+'">Call Dallas · '+PHONE+'</a>'+
     '<a class="button secondary" href="'+ENQUIRY_URL+'">Email an enquiry ↗</a></div>'+
-    '<p class="micro">This is our own service, shown separately from independent GRID EATER directory results. It is not an organic directory listing.</p></aside>';
-  const emptyMessage=records.length?'<p id="gardener-empty" class="gardener-empty" hidden>No approved gardening businesses match these filters. Try fewer filters or confirm delivery and service areas directly with a provider.</p>':
+    '<p class="micro">This is our own service, shown separately from independent directory results. It is not an organic directory listing.</p></aside>';
+  const emptyMessage=total?'<p id="gardener-empty" class="gardener-empty" hidden>No approved gardening businesses match these filters. Try fewer filters or confirm delivery and service areas directly with a provider.</p>':
     '<div class="gardener-empty"><strong>No independent directory listings are published yet.</strong><p>Approved gardening contractors, nurseries and suppliers appear here only when their categories, public offerings, service/delivery areas or premises, and contact permissions have passed GRID EATER review. Our Christchurch guides and Dallas enquiry service remain available.</p></div>';
   const body=articleHero("New Zealand gardening directory","Find gardening services and supplies",
     "",trail,{compact:true})+
@@ -230,8 +233,8 @@ export function addGardenerDirectoryPages({esc,a,articleHero,layout,files,baseTr
       '<ul id="gardener-area-options" class="gardener-suggestions" role="listbox" hidden></ul></div></div>'+
     '<button type="button" class="button secondary" id="gardener-clear">Clear filters</button></div>'+
     '<p id="gardener-filter-help" class="micro gardener-filter-help">Type a gardening service or supplies keyword and NZ town. Results use approved offerings, verified premises, confirmed coverage and clearly labelled provisional NZBN registration towns. Confirm actual service or delivery with the provider.</p>'+
-    '<p class="gardener-result-count" id="gardener-count" tabindex="-1" role="status" aria-live="polite">'+(records.length?records.length+" listed businesses · "+reviewedCount+" source-reviewed · "+provisionalCount+" provisional NZBN · Showing 1–"+Math.min(15,records.length)+" of "+records.length:"No independent listings yet")+'</p>'+
-    '<noscript><style>.gardener-directory-card[hidden]{display:flex!important}</style></noscript><div class="cards gardener-results" id="gardener-results">'+cards+'</div>'+emptyMessage+
+    '<p class="gardener-result-count" id="gardener-count" tabindex="-1" role="status" aria-live="polite">'+(total?total+" listed businesses · "+reviewedCount+" source-reviewed · "+provisionalCount+" provisional NZBN · Showing 1–"+Math.min(15,total)+" of "+total:"No independent listings yet")+'</p>'+
+    '<noscript><style>.gardener-directory-card[hidden]{display:flex!important}</style></noscript><div class="cards gardener-results" id="gardener-results">'+cards+providerCards+'</div>'+emptyMessage+
     '<nav class="gardener-pagination" id="gardener-pagination" aria-label="Directory results pages" hidden></nav>'+
     house+
     '<div class="gardener-guide-links"><h2>Plan your gardening job</h2>'+
@@ -242,7 +245,7 @@ export function addGardenerDirectoryPages({esc,a,articleHero,layout,files,baseTr
   files["gardeners/index.html"]=layout({
     path,title:"Find NZ Gardening Services & Supplies by Town | Kiwi Gardeners",
     description:"Search approved gardening services and supplies by keyword and New Zealand town or city. Region-wide coverage only follows independently evidenced business claims.",
-    content:body,trail,type:"CollectionPage",indexable:records.length>0
+    content:body,trail,type:"CollectionPage",indexable:total>0
   });
   for(const r of records){
     const itemPath="/gardeners/"+r.slug+"/",itemTrail=[...trail,{name:r.name,path:itemPath}];

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {providers} from "../src/independent-garden-providers.mjs";
 /** Independent public-only proof of the native contactability visibility cut. */
 import {verifySource,GRID,SITE} from "./verify-live-153-gardeners.mjs";
 import {selectApprovedDirectory,CONTACTABLE_IDS,RELEASE_ID} from "../src/gardener-contactability.mjs";
@@ -26,7 +27,7 @@ if(status.releaseId!==RELEASE_ID||status.publishedListings!==selected.records.le
 const cardIds=[...hub.matchAll(/data-directory-id="(afnz-\d{13})"/g)].map(m=>m[1]);
 if(cardIds.length!==selected.records.length||new Set(cardIds).size!==selected.records.length||selected.records.some(r=>!cardIds.includes(r.id)))hold("CARDS");
 const locs=[...sitemap.matchAll(/<loc>https:\/\/kiwigardeners\.com\/gardeners\/([^<]+)\/<\/loc>/g)].map(m=>m[1]);
-if(locs.length!==selected.records.length||new Set(locs).size!==selected.records.length||selected.records.some(r=>!locs.includes(r.slug)))hold("SITEMAP");
+if(locs.length!==selected.records.length+providers.length||new Set(locs).size!==locs.length||providers.some(p=>!locs.includes(p.slug)||!hub.includes('data-directory-id="kiwi-'+p.slug+'"'))||selected.records.some(r=>!locs.includes(r.slug)))hold("SITEMAP");
 if(!hub.includes("Dallas Timpson")||config.enabled!==true||phones.error!=="contact_verification_required"||phones.phones)hold("CONTACT_BOUNDARY");
 if(/data-kiwi-public-phone|gardener-public-phone\.js|data-reveal-email/.test(hub))hold("CARD_CONTACT_LEAK");
 for(const row of selected.records.filter(r=>accepted.has(r.id)).slice(0,3)){

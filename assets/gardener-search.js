@@ -269,7 +269,16 @@
       throw Error("unexpected search index");
     keywordIndex=value.keywords.map(item=>({value:item,name:normal(item.label),
       terms:[item.label,...item.aliases].map(normal)})).sort((a,b)=>collator.compare(a.value.label,b.value.label));
-    placeIndex=value.places.map(item=>({value:item,name:normal(item[0]),terms:[normal(item[0])]}))
+    const places = new Map(value.places.map(item => [normal(item[0]), item]));
+    for (const card of cards) {
+      if (!card.dataset.directoryId?.startsWith("kiwi-")) continue;
+      for (const field of [card.dataset.areas, card.dataset.locations]) {
+        for (const label of (field || "").split("|").filter(Boolean)) {
+          if (!places.has(normal(label))) places.set(normal(label), [label, ""]);
+        }
+      }
+    }
+    placeIndex=[...places.values()].map(item=>({value:item,name:normal(item[0]),terms:[normal(item[0])]}))
       .sort((a,b)=>collator.compare(a.value[0],b.value[0]));
     for(const [code,label] of value.regions)regionNames.set(code,normal(label));
     dictionary=value;
