@@ -58,7 +58,7 @@
       ?placeIndex.filter(x=>x.value===selectedTown)
       :placeIndex.filter(x=>x.name.includes(town))):[];
     const synonyms=[...new Set(keywords.flatMap(x=>x.terms))];
-    const towns=new Set(),regions=new Set();
+    const towns=new Set([town]),regions=new Set();
     for(const place of places){
       towns.add(place.name);
       for(const code of pairs(place.value[1])){
@@ -71,7 +71,7 @@
     return {keyword,town,synonyms,towns,regions};
   };
   const matchesKeywords=(facts,terms)=>!terms.keyword||facts.keywords.some(fact=>
-    terms.synonyms.some(v=>fact===v||(v.length>=5&&fact.includes(v))||
+    fact===terms.keyword||terms.synonyms.some(v=>fact===v||(v.length>=5&&fact.includes(v))||
       (fact.length>=5&&v.includes(fact))));
   const matchesArea=(facts,terms)=>{
     if(!terms.town)return true;

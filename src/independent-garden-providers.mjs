@@ -1,3 +1,4 @@
+import {directoryFilterLinks} from "./gardener-search-links.mjs";
 import providers from "./independent-garden-providers.json" with {type:"json"};
 
 export {providers};
@@ -31,8 +32,8 @@ export function addProviderProfiles({esc, a, articleHero, layout, files}, rows, 
       type:"WebPage", trail:profileTrail, indexable:true,
       content:articleHero(label, name, summary, profileTrail)+
         '<section class="section"><div class="container text-layout"><article class="prose">'+
-        '<h2>'+areaLabel+'</h2><p>'+esc(areas.join(", "))+'</p>'+
-        '<h2>'+(supplier?'Products':'Services')+'</h2><p>'+esc(services.join(", "))+'</p>'+
+        '<h2>'+areaLabel+'</h2><p>'+directoryFilterLinks(a,"area",areas)+'</p>'+
+        '<h2>'+(supplier?'Products':'Services')+'</h2><p>'+directoryFilterLinks(a,"q",services)+'</p>'+
         '<h2>Contact '+esc(name)+'</h2><p>'+a(url,"Visit the business website for enquiries","button")+'</p>'+
         '<p class="micro">Source: the provider’s website, reviewed 30 November 2026.'+
         (nzbn?' NZBN: '+esc(nzbn)+'.':'')+'</p><p>'+a("/gardeners/","Browse all gardeners")+'</p></article></div></section>'
@@ -42,6 +43,6 @@ export function addProviderProfiles({esc, a, articleHero, layout, files}, rows, 
       ' data-keywords="'+esc(services.join("|"))+'" data-areas="'+esc(supplier?'':areas.join("|"))+
       '" data-locations="'+esc(supplier?areas.join("|"):'')+'"><div class="gardener-card-meta"><span class="tag">'+label+
       '</span></div><h3>'+a(path,name)+'</h3><p>'+esc(summary)+'</p><p class="gardener-card-fields"><strong>'+
-      areaLabel+':</strong> '+esc(areas.slice(0,4).join(", "))+(areas.length>4?' and '+(areas.length-4)+' more':'')+'</p>'+a(path,"View business profile ↗","gardener-card-link")+'</article>';
+      areaLabel+':</strong> '+directoryFilterLinks(a,"area",areas.slice(0,4))+(areas.length>4?' and '+(areas.length-4)+' more':'')+'</p>'+a(path,"View business profile ↗","gardener-card-link")+'</article>';
   }).join("");
 }

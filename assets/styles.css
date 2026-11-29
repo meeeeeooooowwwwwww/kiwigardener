@@ -634,3 +634,5 @@ html{scrollbar-gutter:stable}
 .gardener-pagination button:disabled{opacity:.45;cursor:default}
 .gardener-pagination button:focus-visible{outline:3px solid #567f48;outline-offset:3px}
 #gardener-count{scroll-margin-top:90px}
+
+.gardener-filter-link { text-decoration: underline; text-underline-offset: .16em; }
