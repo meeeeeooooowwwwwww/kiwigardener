@@ -1,0 +1,817 @@
+[
+  {
+    "slug": "gardening-angels-lawn-care-nelson",
+    "name": "Gardening Angels & Lawn Care Nelson",
+    "areas": [
+      "Nelson"
+    ],
+    "services": [
+      "Garden maintenance",
+      "Lawn mowing",
+      "Hedge trimming"
+    ],
+    "summary": "Regular garden visits and one-off cleanups for Nelson homes, rentals and holiday properties.",
+    "url": "https://drjulianharrison.wixsite.com/website",
+    "nzbn": "9429047963184"
+  },
+  {
+    "slug": "pnj-landscapers",
+    "name": "PNJ Landscapers",
+    "areas": [
+      "Auckland"
+    ],
+    "services": [
+      "Landscaping",
+      "Garden maintenance",
+      "Lawn mowing"
+    ],
+    "summary": "Auckland gardening and lawn care alongside landscaping work such as paving, decking and retaining walls.",
+    "url": "https://www.pnjlandscapers.co.nz/",
+    "nzbn": "9429047254343"
+  },
+  {
+    "slug": "yunisa-limited",
+    "name": "YuNisa Limited",
+    "areas": [
+      "Auckland",
+      "Hamilton"
+    ],
+    "services": [
+      "Garden maintenance",
+      "Lawn mowing",
+      "Landscaping"
+    ],
+    "summary": "Lawn maintenance, hedge trimming and landscaping for residential and commercial properties.",
+    "url": "https://yunisa.co.nz/contact/",
+    "nzbn": "9429047667716"
+  },
+  {
+    "slug": "growing-places",
+    "name": "Growing Places",
+    "areas": [
+      "Christchurch"
+    ],
+    "services": [
+      "Garden maintenance",
+      "Tree pruning",
+      "Green waste removal"
+    ],
+    "summary": "Christchurch gardening teams offering pruning, mulching and removal of garden waste.",
+    "url": "https://gardenmaintenance.co.nz/"
+  },
+  {
+    "slug": "wellington-gardeners",
+    "name": "Wellington Gardeners",
+    "areas": [
+      "Wellington"
+    ],
+    "services": [
+      "Garden maintenance",
+      "Landscaping",
+      "Garden tidy-ups"
+    ],
+    "summary": "Regular garden care, pre-sale tidy-ups and landscape projects managed by Robyn and Marcus.",
+    "url": "https://www.wellingtongardeners.co.nz/"
+  },
+  {
+    "slug": "the-gardener",
+    "name": "The Gardener",
+    "areas": [
+      "Wellington"
+    ],
+    "services": [
+      "Garden maintenance"
+    ],
+    "summary": "A Kāpiti-based gardening service that looks after courtyards and larger residential gardens across the Wellington region.",
+    "url": "https://thegardener.nz/"
+  },
+  {
+    "slug": "your-local-gardener",
+    "name": "Your Local Gardener",
+    "areas": [
+      "Nelson",
+      "Richmond"
+    ],
+    "services": [
+      "Garden maintenance",
+      "Garden tidy-ups"
+    ],
+    "summary": "Garden care in Nelson, Richmond and Tasman Bay, with regular visits and one-off maintenance.",
+    "url": "https://www.yourlocalgardener.co.nz/"
+  },
+  {
+    "slug": "queenstown-garden-company",
+    "name": "Queenstown Garden Company",
+    "areas": [
+      "Queenstown"
+    ],
+    "services": [
+      "Garden maintenance"
+    ],
+    "summary": "One-off gardening and ongoing maintenance contracts for Queenstown properties.",
+    "url": "https://www.queenstowngardencompany.com/services"
+  },
+  {
+    "slug": "she-scapes",
+    "name": "She Scapes",
+    "areas": [
+      "Rotorua"
+    ],
+    "services": [
+      "Garden design",
+      "Garden maintenance"
+    ],
+    "summary": "Rotorua garden design and maintenance. The business accepts enquiries through its website.",
+    "url": "https://www.shescapes.co.nz/contact-us"
+  },
+  {
+    "slug": "richard-forbes-gardening",
+    "name": "Richard Forbes Gardening",
+    "areas": [
+      "Dunedin"
+    ],
+    "services": [
+      "Garden maintenance",
+      "Garden tidy-ups"
+    ],
+    "summary": "Dunedin garden maintenance and makeovers for properties that need a tidy-up or ongoing attention.",
+    "url": "https://rfgardening.nz/About-Us"
+  },
+  {
+    "slug": "gisborne-garden-services",
+    "name": "Gisborne Garden Services",
+    "areas": [
+      "Gisborne"
+    ],
+    "services": [
+      "Garden maintenance"
+    ],
+    "summary": "Garden care in Gisborne, with weekly and fortnightly options and horticultural and turf care services.",
+    "url": "https://www.gisbornegardeningservices.co.nz/"
+  },
+  {
+    "slug": "stuarts-house-garden-maintenance",
+    "name": "Stuart’s House & Garden Maintenance",
+    "areas": [
+      "Invercargill"
+    ],
+    "services": [
+      "Garden maintenance"
+    ],
+    "summary": "Family-run house and garden maintenance business providing garden care in Invercargill.",
+    "url": "https://www.stuartshouseandgardenmaintenance.co.nz/"
+  },
+  {
+    "slug": "planted-gardens-by-landscape-collective",
+    "name": "Planted Gardens by Landscape Collective",
+    "areas": [
+      "Palmerston North",
+      "Levin",
+      "Feilding"
+    ],
+    "services": [
+      "Garden maintenance",
+      "Hedge trimming",
+      "Weeding"
+    ],
+    "summary": "Landscape Collective’s planting and maintenance division offers pruning, hedge trimming and ongoing care.",
+    "url": "https://landscapecollective.co.nz/maintenance/"
+  },
+  {
+    "slug": "williams-gardens",
+    "name": "William’s Gardens",
+    "areas": [
+      "Hamilton"
+    ],
+    "services": [
+      "Landscaping",
+      "Garden maintenance"
+    ],
+    "summary": "Hamilton gardening and landscaping business offering advice and quotes through its website.",
+    "url": "https://williamsgardens.co.nz/"
+  },
+  {
+    "slug": "plantpro-sons",
+    "name": "Plantpro & Sons",
+    "areas": [
+      "Whangārei"
+    ],
+    "services": [
+      "Garden maintenance",
+      "Garden tidy-ups"
+    ],
+    "summary": "Northland landscaping business offering one-off garden tidy-ups and ongoing maintenance.",
+    "url": "https://www.plantpro.co.nz/maintenance/"
+  },
+  {
+    "slug": "plantorama-garden-centre",
+    "name": "Plantorama Garden Centre",
+    "areas": [
+      "Timaru"
+    ],
+    "services": [
+      "Plants"
+    ],
+    "summary": "Timaru garden centre selling plants and gardening supplies. Contact the shop about current stock.",
+    "url": "https://plantorama.co.nz/pages/contact",
+    "supplier": true
+  },
+  {
+    "slug": "the-garden-centre-timaru",
+    "name": "The Garden Centre Timaru",
+    "areas": [
+      "Timaru"
+    ],
+    "services": [
+      "Plants",
+      "Garden supplies"
+    ],
+    "summary": "Independent Timaru garden centre selling plants, fertilisers, pond plants and greenhouse supplies.",
+    "url": "https://www.thegardencentretimaru.co.nz/about-us-1",
+    "supplier": true
+  },
+  {
+    "slug": "pro1-property",
+    "name": "Pro1 Property",
+    "areas": [
+      "Blenheim"
+    ],
+    "services": [
+      "Lawn mowing",
+      "Hedge trimming",
+      "Garden maintenance"
+    ],
+    "summary": "Blenheim property maintenance with garden work including mowing, hedge trimming and section clearing.",
+    "url": "https://www.pro1property.nz/our-services/property-maintenance"
+  },
+  {
+    "slug": "barking-mad-landscapes",
+    "name": "Barking Mad Landscapes",
+    "areas": [
+      "Napier",
+      "Hastings",
+      "Havelock North"
+    ],
+    "services": [
+      "Garden maintenance",
+      "Landscaping"
+    ],
+    "summary": "Taradale-based gardening and landscaping business working across Hawke’s Bay.",
+    "url": "https://barkingmadlandscapes.co.nz/"
+  },
+  {
+    "slug": "garden-control",
+    "name": "Garden Control",
+    "areas": [
+      "Taupō",
+      "Pauanui",
+      "Tairua",
+      "Whangamatā"
+    ],
+    "services": [
+      "Garden maintenance"
+    ],
+    "summary": "One-off and regular garden maintenance in Taupō and on the Coromandel Peninsula.",
+    "url": "https://www.gardencontrol.co.nz/"
+  },
+  {
+    "slug": "girls-on-grass",
+    "name": "Girls on Grass",
+    "areas": [
+      "Taupō",
+      "Bay of Plenty"
+    ],
+    "services": [
+      "Garden design",
+      "Landscaping",
+      "Garden maintenance"
+    ],
+    "summary": "Garden design, construction and ongoing grounds maintenance for homes and commercial sites.",
+    "url": "https://www.girlsongrass.co.nz/"
+  },
+  {
+    "slug": "fork-n-weeds",
+    "name": "Fork n Weeds",
+    "areas": [
+      "Christchurch"
+    ],
+    "services": [
+      "Garden maintenance"
+    ],
+    "summary": "Residential and commercial gardening and property maintenance in Christchurch and Canterbury.",
+    "url": "https://forknweeds.co.nz/about-us/"
+  },
+  {
+    "slug": "wellington-garden-services",
+    "name": "Wellington Garden Services",
+    "areas": [
+      "Wellington"
+    ],
+    "services": [
+      "Garden maintenance",
+      "Weeding",
+      "Planting"
+    ],
+    "summary": "Peter’s gardening service in Wellington’s eastern suburbs offers planting, pruning and garden cleanups.",
+    "url": "https://www.wanganuigardenservices.co.nz/"
+  },
+  {
+    "slug": "taylord-gardens",
+    "name": "Taylor’d Gardens",
+    "areas": [
+      "Queenstown",
+      "Cromwell"
+    ],
+    "services": [
+      "Garden maintenance",
+      "Lawn mowing",
+      "Tree pruning"
+    ],
+    "summary": "Programmed garden maintenance, mowing and edging, hedge and tree pruning, and planting.",
+    "url": "https://www.taylordgardens.nz/"
+  },
+  {
+    "slug": "cromwell-mowing-and-property-maintenance",
+    "name": "Cromwell Mowing and Property Maintenance",
+    "areas": [
+      "Cromwell"
+    ],
+    "services": [
+      "Lawn mowing",
+      "Weeding",
+      "Green waste removal"
+    ],
+    "summary": "Regular and one-off mowing, edging and garden cleanups for residential and commercial properties.",
+    "url": "https://www.cromwellmowing.com/"
+  },
+  {
+    "slug": "yard-yakker",
+    "name": "Yard Yakker",
+    "areas": [
+      "Whanganui"
+    ],
+    "services": [
+      "Lawn mowing",
+      "Hedge trimming"
+    ],
+    "summary": "Whanganui lawn mowing, edging and hedge trimming, with an online form for on-site quotes.",
+    "url": "https://www.yardyakker.co.nz/book-a-free-quote"
+  },
+  {
+    "slug": "scapes-and-spaces-landscaping",
+    "name": "Scapes and Spaces Landscaping",
+    "areas": [
+      "New Plymouth"
+    ],
+    "services": [
+      "Garden maintenance",
+      "Hedge trimming",
+      "Mulching"
+    ],
+    "summary": "New Plymouth landscape maintenance, including hedge work, pruning, weed control and mulching.",
+    "url": "https://www.scapesandspaces.co.nz/"
+  },
+  {
+    "slug": "tsr-garden-services",
+    "name": "TSR Garden Services",
+    "areas": [
+      "Ashburton"
+    ],
+    "services": [
+      "Lawn mowing",
+      "Garden maintenance",
+      "Hedge trimming"
+    ],
+    "summary": "Ashburton lawn and garden care including mowing, edging, pruning, planting and weeding.",
+    "url": "https://tsrgardenservices.co.nz/"
+  },
+  {
+    "slug": "veronikas-gardening-cleaning",
+    "name": "Veronika’s Gardening & Cleaning",
+    "areas": [
+      "Wānaka"
+    ],
+    "services": [
+      "Garden maintenance",
+      "Hedge trimming",
+      "Green waste removal"
+    ],
+    "summary": "Wānaka garden maintenance covering watering, weeding, mowing, hedge trimming and green waste removal.",
+    "url": "https://www.wanakagardening.co.nz/landscaping-gardening"
+  },
+  {
+    "slug": "aspiring-property-maintenance",
+    "name": "Aspiring Property Maintenance",
+    "areas": [
+      "Wānaka"
+    ],
+    "services": [
+      "Garden maintenance",
+      "Garden tidy-ups"
+    ],
+    "summary": "Regular garden care and one-off clearouts for properties around Wānaka.",
+    "url": "https://www.aspiringpropertymaintenance.net/"
+  },
+  {
+    "slug": "keri-tree-and-garden",
+    "name": "Keri Tree and Garden",
+    "areas": [
+      "Kerikeri",
+      "Kaikohe",
+      "Paihia",
+      "Russell"
+    ],
+    "services": [
+      "Garden maintenance",
+      "Hedge trimming",
+      "Landscaping"
+    ],
+    "summary": "Owner-operated garden and tree service offering hedge trimming, small tree removal and landscaping.",
+    "url": "https://keritreeandgarden.co.nz/"
+  },
+  {
+    "slug": "northscape",
+    "name": "Northscape",
+    "areas": [
+      "Kaitaia"
+    ],
+    "services": [
+      "Landscaping",
+      "Planting",
+      "Garden maintenance"
+    ],
+    "summary": "Far North landscape construction, planting and garden maintenance, including tailored care plans.",
+    "url": "https://www.northscape.co.nz/kaitaia-far-north-landscaping-services/"
+  },
+  {
+    "slug": "simon-the-painter",
+    "name": "Simon the Painter",
+    "areas": [
+      "Whanganui"
+    ],
+    "services": [
+      "Lawn mowing",
+      "Hedge trimming",
+      "Garden tidy-ups"
+    ],
+    "summary": "Whanganui property service offering mowing, rose pruning, hedge trimming and garden tidy-ups.",
+    "url": "https://www.simonspropertymanagement.nz/garden-maintenance-whanganui"
+  },
+  {
+    "slug": "mr-mow",
+    "name": "Mr Mow",
+    "areas": [
+      "Gore",
+      "Mataura",
+      "Wyndham",
+      "Edendale"
+    ],
+    "services": [
+      "Lawn mowing",
+      "Garden maintenance"
+    ],
+    "summary": "Eastern Southland lawn and garden care for residential and commercial properties.",
+    "url": "https://mrmow.co.nz/"
+  },
+  {
+    "slug": "heaps-landscaping",
+    "name": "Heaps Landscaping",
+    "areas": [
+      "Gore"
+    ],
+    "services": [
+      "Landscaping",
+      "Stump grinding"
+    ],
+    "summary": "Gore landscape contractor offering stump grinding and landscape construction.",
+    "url": "https://www.heapslandscaping.co.nz/"
+  },
+  {
+    "slug": "ajl-contracting",
+    "name": "AJL Contracting",
+    "areas": [
+      "Ōamaru"
+    ],
+    "services": [
+      "Lawn mowing",
+      "Hedge trimming",
+      "Landscaping"
+    ],
+    "summary": "Ōamaru contractor offering mowing, landscape maintenance and hedge trimming.",
+    "url": "https://ajlcontractingltd.co.nz/"
+  },
+  {
+    "slug": "port-outdoor-services",
+    "name": "Port Outdoor Services",
+    "areas": [
+      "Westport"
+    ],
+    "services": [
+      "Lawn mowing",
+      "Hedge trimming"
+    ],
+    "summary": "Westport outdoor maintenance business providing lawn mowing and hedge trimming.",
+    "url": "https://www.port-outdoor-services.com/"
+  },
+  {
+    "slug": "alexandra-lifestyle-mowing",
+    "name": "Alexandra Lifestyle Mowing",
+    "areas": [
+      "Alexandra"
+    ],
+    "services": [
+      "Lawn mowing"
+    ],
+    "summary": "Owner-operated ride-on mowing for lifestyle blocks, orchards and vineyards.",
+    "url": "https://www.alexandralifestylemowing.co.nz/"
+  },
+  {
+    "slug": "janes-gardening",
+    "name": "Jane’s Gardening",
+    "areas": [
+      "Christchurch"
+    ],
+    "services": [
+      "Weeding",
+      "Lawn mowing",
+      "Garden maintenance"
+    ],
+    "summary": "Christchurch garden service offering weeding, lawn care and tree trimming.",
+    "url": "https://www.janesgardening.com/"
+  },
+  {
+    "slug": "growing-great-gardens",
+    "name": "Growing Great Gardens",
+    "areas": [
+      "Cambridge",
+      "Hamilton",
+      "Karāpiro",
+      "Morrinsville",
+      "Ōhaupō",
+      "Pirongia",
+      "Paterangi",
+      "Te Awamutu"
+    ],
+    "services": [
+      "Garden maintenance",
+      "Hedge trimming",
+      "Lawn care"
+    ],
+    "summary": "Waikato garden maintenance team offering pruning, shaping, hedge trimming and lawn care.",
+    "url": "https://www.gggardens.co.nz/contact/"
+  },
+  {
+    "slug": "jr-lawn-mowing",
+    "name": "JR Lawn Mowing",
+    "areas": [
+      "Te Awamutu"
+    ],
+    "services": [
+      "Lawn mowing",
+      "Hedge trimming",
+      "Garden tidy-ups"
+    ],
+    "summary": "Te Awamutu lawn and garden service offering mowing, hedge work and garden cleanups.",
+    "url": "https://jrlawnmowing.co.nz/"
+  },
+  {
+    "slug": "kiwi-mowing",
+    "name": "Kiwi Mowing",
+    "areas": [
+      "Ōtorohanga"
+    ],
+    "services": [
+      "Lawn mowing"
+    ],
+    "summary": "Ōtorohanga lawn mowing provider with residential lawn care enquiries through its website.",
+    "url": "https://www.kiwimowing.com/"
+  },
+  {
+    "slug": "grass-to-glass",
+    "name": "Grass to Glass",
+    "areas": [
+      "Rangiora",
+      "Amberley",
+      "Christchurch",
+      "Lincoln",
+      "Cust"
+    ],
+    "services": [
+      "Lawn mowing"
+    ],
+    "summary": "Family-operated Rangiora lawn mowing service covering sites from Amberley to Lincoln and Cust.",
+    "url": "https://www.grass2glass.co.nz/contact/"
+  },
+  {
+    "slug": "touch-of-nature",
+    "name": "Touch of Nature",
+    "areas": [
+      "Hanmer Springs",
+      "Rotherham",
+      "Culverden",
+      "Amberley",
+      "Pegasus",
+      "Rangiora",
+      "Oxford",
+      "Kaiapoi",
+      "Northwood"
+    ],
+    "services": [
+      "Garden maintenance",
+      "Lawn mowing",
+      "Hedge trimming"
+    ],
+    "summary": "North Canterbury garden care, including mowing, planting, pruning, garden cleanups and soft landscaping.",
+    "url": "https://www.touchofnature.co.nz/north-canterbury-gardening-and-lawn-mowing-services"
+  },
+  {
+    "slug": "kc-gardening-services",
+    "name": "KC Gardening Services",
+    "areas": [
+      "Masterton",
+      "Carterton",
+      "Greytown"
+    ],
+    "services": [
+      "Garden maintenance",
+      "Landscaping",
+      "Lawn care"
+    ],
+    "summary": "Wairarapa gardeners providing garden maintenance, soft landscaping and lawn care.",
+    "url": "https://www.kcgardeningservices.co.nz/"
+  },
+  {
+    "slug": "ro-mows-whakatane",
+    "name": "Ro-Mows Whakatāne",
+    "areas": [
+      "Whakatāne"
+    ],
+    "services": [
+      "Lawn mowing",
+      "Hedge trimming",
+      "Garden design"
+    ],
+    "summary": "Whakatāne gardening and landscaping service offering mowing, tree care and food forest maintenance.",
+    "url": "https://www.romowswhakatane.com/"
+  },
+  {
+    "slug": "bay-gardens",
+    "name": "Bay Gardens",
+    "areas": [
+      "Whakatāne",
+      "Bay of Plenty"
+    ],
+    "services": [
+      "Lawn mowing",
+      "Garden maintenance"
+    ],
+    "summary": "Whakatāne-based gardeners providing mowing, regular garden care and planter boxes.",
+    "url": "https://www.baygardens.nz/"
+  },
+  {
+    "slug": "maple-tree-gardening-services",
+    "name": "Maple Tree Gardening Services",
+    "areas": [
+      "Hanmer Springs"
+    ],
+    "services": [
+      "Garden maintenance",
+      "Lawn mowing"
+    ],
+    "summary": "One-off garden visits and year-round maintenance programmes in Hanmer Springs.",
+    "url": "https://www.mapletree.co.nz/"
+  },
+  {
+    "slug": "te-anau-property-maintenance",
+    "name": "Te Anau Property Maintenance",
+    "areas": [
+      "Te Anau"
+    ],
+    "services": [
+      "Lawn mowing",
+      "Hedge trimming",
+      "Garden maintenance"
+    ],
+    "summary": "Family-owned Fiordland property service offering mowing, tree trimming and gardening in Te Anau.",
+    "url": "https://teanaupm.co.nz/"
+  },
+  {
+    "slug": "j-k-property-maintenance",
+    "name": "J&K Property Maintenance",
+    "areas": [
+      "Te Anau"
+    ],
+    "services": [
+      "Lawn care"
+    ],
+    "summary": "Te Anau property maintenance business offering lawn care alongside other property services.",
+    "url": "https://www.jk-maintenance.co.nz/services"
+  },
+  {
+    "slug": "landscaping-mangawhai",
+    "name": "Landscaping Mangawhai",
+    "areas": [
+      "Mangawhai",
+      "Langs Beach",
+      "Kaipara"
+    ],
+    "services": [
+      "Landscaping"
+    ],
+    "summary": "Landscape projects in Mangawhai, Langs Beach and Kaipara. The business takes enquiries on its website.",
+    "url": "https://landscapingmangawhai.co.nz/contact"
+  },
+  {
+    "slug": "j-s-gardens",
+    "name": "J&S Gardens",
+    "areas": [
+      "Warkworth",
+      "Matakana",
+      "Leigh",
+      "Omaha",
+      "Tāwharanui",
+      "Sandspit",
+      "Snells Beach",
+      "Scotts Landing"
+    ],
+    "services": [
+      "Garden maintenance"
+    ],
+    "summary": "Garden and property maintenance for Warkworth and the surrounding coastal communities.",
+    "url": "https://jsgardens.co.nz/contact-us/"
+  },
+  {
+    "slug": "jims-mowing-new-zealand",
+    "name": "Jim’s Mowing New Zealand",
+    "areas": [
+      "Far North",
+      "Kaitaia",
+      "Mangōnui",
+      "Kerikeri",
+      "Whangarei",
+      "Mangawhai",
+      "Papakura",
+      "Pukekohe",
+      "Pokeno",
+      "Hamilton",
+      "Whitianga",
+      "Cambridge",
+      "Morrinsville",
+      "Te Aroha",
+      "Te Awamutu",
+      "Omaha",
+      "Warkworth",
+      "Snells Beach",
+      "Orewa",
+      "Silverdale",
+      "Whangaparaoa",
+      "Helensville",
+      "Riverhead",
+      "Kumeu",
+      "East Coast Bays",
+      "Albany",
+      "North Shore",
+      "Central Auckland",
+      "East Auckland",
+      "West Auckland",
+      "South Auckland",
+      "Ramarama",
+      "Tauranga",
+      "Rotorua",
+      "Taupo",
+      "Whakatane",
+      "Gisborne",
+      "Napier",
+      "Hastings",
+      "Waipukurau",
+      "New Plymouth",
+      "Stratford",
+      "Whanganui",
+      "Masterton",
+      "Palmerston North",
+      "Kapiti",
+      "Upper Hutt",
+      "Lower Hutt",
+      "Porirua",
+      "Blenheim",
+      "Nelson",
+      "Christchurch",
+      "Timaru",
+      "Ashburton",
+      "Hanmer Springs",
+      "Kaikoura",
+      "Dunedin",
+      "Cromwell",
+      "Oamaru",
+      "Alexandra",
+      "Invercargill"
+    ],
+    "services": [
+      "Lawn mowing",
+      "Garden maintenance",
+      "Hedge trimming"
+    ],
+    "summary": "National franchise network for lawn mowing, garden maintenance and hedge trimming. The provider’s location finder routes enquiries to local teams.",
+    "url": "https://www.jimsmowing.co.nz/locations/"
+  }
+]
