@@ -35,11 +35,17 @@ async function downloadOne(url, slug, destination) {
   let error;
   for(let attempt=1;attempt<=3;attempt++){
     try{
-      const res=await fetch(url,{
+      let res=await fetch(url,{
         headers:{"User-Agent":"Mozilla/5.0 (compatible; KiwiGardenersPlantImageBuild/1.0)","Accept":"image/jpeg,image/*;q=0.9"},
         redirect:"follow",
         signal:AbortSignal.timeout(18000)
       });
+      if(res.status===404){
+        // Recover the last published thumbnail if the nursery removes its copy.
+        res=await fetch("https://kiwigardeners.com"+plantPhotoPath(slug),{
+          signal:AbortSignal.timeout(18000)
+        });
+      }
       if(!res.ok)throw new Error("HTTP "+res.status);
       const bytes=Buffer.from(await res.arrayBuffer());
       if(!assertJPEG(bytes))throw new Error("Not a complete JPEG ("+bytes.length+" bytes, content-type "+res.headers.get("content-type")+")");
