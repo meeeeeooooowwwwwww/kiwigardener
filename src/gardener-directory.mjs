@@ -1,3 +1,4 @@
+import {directoryFilterLink,directoryFilterLinks} from "./gardener-search-links.mjs";
 import {addProviderProfiles} from "./independent-garden-providers.mjs";
 import {createHash} from "node:crypto";
 // Kiwi Gardeners read-only consumer for a separately approved GRID EATER public export.
@@ -204,10 +205,10 @@ export function addGardenerDirectoryPages({esc,a,articleHero,layout,files,baseTr
       '<div class="gardener-card-meta"><span class="tag">'+(provisionalCategory?(supplier?'Provisional gardening supplier':'Provisional gardening service'):(supplier?'Verified supplier':'Verified gardening service'))+'</span><span>NZBN: '+esc(r.id.slice(5))+'</span></div>'+
       '<h3><a href="/gardeners/'+r.slug+'/">'+esc(r.name)+'</a></h3>'+
       '<p>'+esc(r.description)+'</p>'+
-      '<p class="gardener-card-fields"><strong>'+(provisionalCategory?'Indicative NZBN business category:':(supplier?'Products &amp; supplies:':'Services:'))+'</strong> '+esc(r.services.map(x=>x.name).join(", "))+'</p>'+
-      (confirmed.length?'<p class="gardener-card-fields"><strong>'+(supplier?'Verified delivery areas:':'Verified service areas:')+'</strong> '+esc(confirmed.map(x=>x.name).join(", "))+'</p>':'')+
-      (provisional.length?'<p class="gardener-card-fields"><strong>Likely local area (NZBN registration):</strong> '+esc(provisional.map(x=>x.name).join(", "))+' <small>Unconfirmed; ask the provider about coverage.</small></p>':'')+
-      (supplier&&r.publicLocations.length?'<p class="gardener-card-fields"><strong>Shop / nursery locations:</strong> '+esc(r.publicLocations.map(x=>x.name).join(", "))+'</p>':'')+
+      '<p class="gardener-card-fields"><strong>'+(provisionalCategory?'Indicative NZBN business category:':(supplier?'Products &amp; supplies:':'Services:'))+'</strong> '+directoryFilterLinks(a,"q",r.services.map(x=>x.name))+'</p>'+
+      (confirmed.length?'<p class="gardener-card-fields"><strong>'+(supplier?'Verified delivery areas:':'Verified service areas:')+'</strong> '+directoryFilterLinks(a,"area",confirmed.map(x=>x.name))+'</p>':'')+
+      (provisional.length?'<p class="gardener-card-fields"><strong>Likely local area (NZBN registration):</strong> '+directoryFilterLinks(a,"area",provisional.map(x=>x.name))+' <small>Unconfirmed; ask the provider about coverage.</small></p>':'')+
+      (supplier&&r.publicLocations.length?'<p class="gardener-card-fields"><strong>Shop / nursery locations:</strong> '+directoryFilterLinks(a,"area",r.publicLocations.map(x=>x.name))+'</p>':'')+
       (provisionalCategory?'<p class="micro">NZBN industry category is provisional. Services, products and coverage should be confirmed with the business.</p>':'')+
       (provisionalCategory&&!r.serviceAreas.length?'<p class="micro"><strong>Town / service area not confirmed.</strong> This business may not appear in town-filtered results until a source-backed locality is available.</p>':'')+
       '<a class="gardener-card-link" href="/gardeners/'+r.slug+'/">View '+(supplier?'supplier':'gardener')+' profile ↗</a></article>';
@@ -249,8 +250,8 @@ export function addGardenerDirectoryPages({esc,a,articleHero,layout,files,baseTr
   });
   for(const r of records){
     const itemPath="/gardeners/"+r.slug+"/",itemTrail=[...trail,{name:r.name,path:itemPath}];
-    const proofList=(items)=>'<ul class="gardener-proof-list">'+items.map(item=>
-      '<li><strong>'+esc(item.name)+'</strong><small>'+
+    const proofList=(items,filter)=>'<ul class="gardener-proof-list">'+items.map(item=>
+      '<li><strong>'+directoryFilterLink(a,filter,item.name)+'</strong><small>'+
       (item.basis===PROVISIONAL_CATEGORY_BASIS?'Provisional NZBN industry classification checked ':
        'Evidence checked ')+humanDate(item.verifiedAt)+'</small></li>').join("")+'</ul>';
     const supplier=r.kind==="gardening_supplier";
@@ -266,10 +267,10 @@ export function addGardenerDirectoryPages({esc,a,articleHero,layout,files,baseTr
         'This listing is based on an NZBN industry classification and a live GRID EATER business record. Specific activities and availability have NOT been independently confirmed. Contact the business before relying on the classification.':
         (supplier?'These supplier offerings have public-source evidence. Confirm products, availability, prices and pickup terms directly.':
         'These services have public-source evidence. Ask the provider to confirm the work scope.'))+
-      '</p>'+proofList(r.services)+'</section>'+
-      (r.serviceAreas.some(x=>!x.basis)?'<section><h2>'+(supplier?'Verified delivery areas':'Areas this business says it services')+'</h2><p>Confirmed from public business evidence.</p>'+proofList(r.serviceAreas.filter(x=>!x.basis))+'</section>':'')+
-      (r.serviceAreas.some(x=>x.basis===PROVISIONAL_AREA_BASIS)?'<section><h2>Likely local area (NZBN registration)</h2><p>This town or city is inferred from the business registration, not confirmed as a service or delivery area. Contact the provider to check coverage.</p>'+proofList(r.serviceAreas.filter(x=>x.basis===PROVISIONAL_AREA_BASIS))+'</section>':'')+
-      (supplier&&r.publicLocations.length?'<section><h2>Verified shop or nursery locations</h2><p>These premises locations do not imply any delivery territory or on-site gardening service.</p>'+proofList(r.publicLocations)+'</section>':'')+
+      '</p>'+proofList(r.services,"q")+'</section>'+
+      (r.serviceAreas.some(x=>!x.basis)?'<section><h2>'+(supplier?'Verified delivery areas':'Areas this business says it services')+'</h2><p>Confirmed from public business evidence.</p>'+proofList(r.serviceAreas.filter(x=>!x.basis),"area")+'</section>':'')+
+      (r.serviceAreas.some(x=>x.basis===PROVISIONAL_AREA_BASIS)?'<section><h2>Likely local area (NZBN registration)</h2><p>This town or city is inferred from the business registration, not confirmed as a service or delivery area. Contact the provider to check coverage.</p>'+proofList(r.serviceAreas.filter(x=>x.basis===PROVISIONAL_AREA_BASIS),"area")+'</section>':'')+
+      (supplier&&r.publicLocations.length?'<section><h2>Verified shop or nursery locations</h2><p>These premises locations do not imply any delivery territory or on-site gardening service.</p>'+proofList(r.publicLocations,"area")+'</section>':'')+
       (provisionalCategory&&r.serviceAreas.length===0&&(!supplier||r.publicLocations.length===0)?
         '<section><h2>Operating area not confirmed</h2><p>No independently established service, delivery or premises location has been published. Ask the business where it operates.</p></section>':'')+
       (contactableIds&&!contactableIds.has(r.id)?
