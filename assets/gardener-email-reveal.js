@@ -9,7 +9,7 @@
  const output=mount.querySelector("[data-contact-details]");
  if(!output)return;
  const id=mount.getAttribute("data-business-id");
- if(!/^afnz-\d{13}$/.test(id||""))return;
+ if(id!=="kiwi-jims-mowing-new-zealand"&&!/^afnz-\d{13}$/.test(id||""))return;
  let config;
  try{
   const r=await fetch("/api/gardeners/contact/config",{cache:"no-store",credentials:"omit"});
@@ -65,6 +65,7 @@
    if(!window.turnstile){status.textContent="Verification unavailable.";return;}
    widgetId=window.turnstile.render(target,{
     sitekey:config.siteKey,action:"business_email_reveal",theme:"auto",
+    size:target.clientWidth<300?"compact":"normal",
     callback:verify,
     "expired-callback":()=>{status.textContent="Challenge expired. Complete it again.";},
     "error-callback":()=>{status.textContent="Verification unavailable. Try again.";}
