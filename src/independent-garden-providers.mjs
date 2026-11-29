@@ -30,11 +30,12 @@ export function addProviderProfiles({esc, a, articleHero, layout, files}, rows, 
       path, title: name+" | "+areas[0]+" | Kiwi Gardeners",
       description: name+" in "+areas[0]+". "+summary,
       type:"WebPage", trail:profileTrail, indexable:true,
-      content:articleHero(label, name, summary, profileTrail)+
-        '<section class="section"><div class="container text-layout"><article class="prose">'+
+      content:articleHero(label, name, summary, profileTrail, {compact:true})+
+        '<section class="section provider-profile"><div class="container provider-profile-layout"><aside class="provider-contact" aria-label="Business contact"><h2>Contact '+esc(name)+'</h2>'+
+        (slug==="jims-mowing-new-zealand"?'<div class="gardener-email-reveal" data-business-id="kiwi-jims-mowing-new-zealand"><button type="button" class="button" data-reveal-email style="display:none">Show business phone number</button><p role="status" aria-live="polite" data-reveal-status></p><div data-turnstile-container></div><div data-contact-details></div></div>':'')+
+        a(url,"Visit business website","provider-website")+'</aside><article class="prose">'+
         '<h2>'+areaLabel+'</h2><p>'+directoryFilterLinks(a,"area",areas)+'</p>'+
         '<h2>'+(supplier?'Products':'Services')+'</h2><p>'+directoryFilterLinks(a,"q",services)+'</p>'+
-        '<h2>Contact '+esc(name)+'</h2><p>'+a(url,"Visit the business website for enquiries","button")+'</p>'+
         '<p class="micro">Source: the provider’s website, reviewed 30 November 2026.'+
         (nzbn?' NZBN: '+esc(nzbn)+'.':'')+'</p><p>'+a("/gardeners/","Browse all gardeners")+'</p></article></div></section>'
     });

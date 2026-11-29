@@ -82,7 +82,7 @@ export async function loadCurrentPrivateContacts(url,env){
 }
 export async function revealBusinessContact(request,env,{fetchImpl=fetch}={}){
  const url=new URL(request.url);
- const path=url.pathname.match(/^\/api\/gardeners\/(afnz-\d{13})\/(?:contact|email)$/);
+ const path=url.pathname.match(/^\/api\/gardeners\/(afnz-\d{13}|kiwi-jims-mowing-new-zealand)\/(?:contact|email)$/);
  if(!path)return json(404,{error:"not_found"});
  if(request.method!=="POST")return json(405,{error:"method_not_allowed"});
  if(!emailRevealReady(env))return json(503,{error:"not_configured"});
@@ -116,6 +116,9 @@ export async function revealBusinessContact(request,env,{fetchImpl=fetch}={}){
       verdict.action!=="business_email_reveal")
      return json(403,{error:"challenge_failed"});
  }catch{return json(503,{error:"challenge_unavailable"});}
+ // National enquiries as published at https://jimsmowing.co.nz/locations/
+ if(path[1]==="kiwi-jims-mowing-new-zealand")
+   return json(200,{phone:normaliseProtectedPhone("0800 454 654")});
  const contact=await loadCurrentPrivateContacts(url,env);
  if(!contact.ok)return json(contact.status,{error:"business_email_not_available"});
  const {data:privateData,releaseId,visibleIds}=contact;

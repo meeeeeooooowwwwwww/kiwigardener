@@ -91,7 +91,7 @@ export default {async fetch(request,env){
     return reply(200,emailRevealReady(env)?
       {enabled:true,siteKey:env.TURNSTILE_SITE_KEY}:{enabled:false});
   }
-  if(/^\/api\/gardeners\/afnz-\d{13}\/(?:contact|email)$/.test(path))
+  if(/^\/api\/gardeners\/(?:afnz-\d{13}|kiwi-jims-mowing-new-zealand)\/(?:contact|email)$/.test(path))
     return revealBusinessContact(request,env);
   if(path==="/api/contact"||path==="/api/contact/config")return contactAPI(request,env);
   return env.ASSETS.fetch(request);

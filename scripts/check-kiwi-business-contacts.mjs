@@ -195,3 +195,13 @@ test("verified source bytes select one approved website and canonical link only"
  await assert.rejects(approvedLinksFromBytes(raw,{...opts,id:"afnz-9429000000001"}),/source_identity/);
  await assert.rejects(approvedLinksFromBytes(raw,{...opts,digest:"f".repeat(64)}),/source_digest/);
 });
+
+test("Jim's national phone requires a successful challenge",async()=>{
+ const url=ROOT+"/api/gardeners/kiwi-jims-mowing-new-zealand/contact";
+ const request=()=>new Request(url,emailReq());
+ const denied=await revealBusinessContact(request(),environment(),{fetchImpl:challenge(false)});
+ assert.equal(denied.status,403);
+ const accepted=await revealBusinessContact(request(),environment(),{fetchImpl:challenge()});
+ assert.equal(accepted.status,200);
+ assert.deepEqual(await accepted.json(),{phone:{display:"0800 454 654",telHref:"tel:+64800454654"}});
+});

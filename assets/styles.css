@@ -636,3 +636,39 @@ html{scrollbar-gutter:stable}
 #gardener-count{scroll-margin-top:90px}
 
 .gardener-filter-link { text-decoration: underline; text-underline-offset: .16em; }
+
+/* A section owns its vertical inset, including when it contains a text layout. */
+.section > .text-layout { padding-block: 0; }
+.text-layout .prose > :first-child,
+.gardener-profile-layout .prose > :first-child,
+.provider-profile-layout .prose > :first-child { margin-block-start: 0; }
+
+section.provider-profile { padding-block: clamp(1.25rem, 3vw, 2.75rem); }
+.provider-profile-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(17rem, 22rem);
+  grid-template-areas: "facts contact";
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+.provider-profile-layout .prose { grid-area: facts; min-width: 0; }
+.provider-contact {
+  grid-area: contact;
+  min-width: 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  background: #fff;
+  border: 1px solid #d4dfcf;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.provider-contact h2 { font-size: clamp(1.3rem, 2vw, 1.75rem); margin: 0 0 .75rem; }
+.provider-contact .provider-website { display: inline-block; padding-block: .5rem; }
+.provider-contact [data-reveal-status]:empty { margin: 0; }
+.site-header .brand.brand-logo img { width: clamp(3.25rem, 6vw, 5rem); }
+.site-header .header-inner { min-height: clamp(4rem, 7vw, 6rem); }
+@media (max-width: 48rem) {
+  .provider-profile-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "contact" "facts"; }
+}
+@media (max-height: 32rem) {
+  .site-header { position: relative; }
+}
