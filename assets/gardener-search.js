@@ -59,6 +59,15 @@
       :placeIndex.filter(x=>x.name.includes(town))):[];
     const synonyms=[...new Set(keywords.flatMap(x=>x.terms))];
     const towns=new Set([town]),regions=new Set();
+    if(town.endsWith(" region")){
+      const base=town.slice(0,-7);
+      const selected=[...regionNames].find(([code,label])=>code!=="99"&&label.replace(/ region$/,"")===base);
+      if(selected){
+        regions.add(base);regions.add(town);
+        for(const place of placeIndex)if(pairs(place.value[1]).includes(selected[0]))towns.add(place.name);
+        return {keyword,town,synonyms,towns,regions};
+      }
+    }
     for(const place of places){
       towns.add(place.name);
       for(const code of pairs(place.value[1])){

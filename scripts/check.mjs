@@ -1,3 +1,4 @@
+import regions from "../src/gardening-regions.json" with {type:"json"};
 import {providers} from "../src/independent-garden-providers.mjs";
 import {readFile, stat} from "node:fs/promises";
 import assert from "node:assert/strict";
@@ -41,7 +42,7 @@ assert.equal(supplierStatus.canonicalCategoryAssignmentsByThisRelease,0,"No cano
 assert.equal(supplierStatus.verifiedServiceAreaClaims,0,"No inferred supplier service areas");
 assert.equal(supplierStatus.editorialSupplierListings,2,"Expected exactly the two reviewed Canterbury suppliers");
 assert.deepEqual(supplierStatus.canonicalIds,["afnz-9429041785683","afnz-9429039092267"]);
-const expectedTotal=providers.length+48+1+Object.keys(plantEditorial).length+
+const expectedTotal=1+regions.length+providers.length+48+1+Object.keys(plantEditorial).length+
  (gardenerStatus.publishedListings?1+gardenerStatus.publishedListings:0)+
  (supplierStatus.editorialSupplierListings?1+supplierStatus.editorialSupplierListings:0)+2;
 assert.equal(urls.length,expectedTotal,"Expected existing site plus only approved directory hub and public profiles");
@@ -94,7 +95,7 @@ assert.ok(filterData.keywords.some(x=>x.kind==="service"&&x.label==="Lawn mowing
 assert.ok(filterData.keywords.some(x=>x.kind==="supplier"&&x.label==="Compost"),"Gardening supplies vocabulary absent");
 assert.ok(filterData.places.some(x=>x[0]==="Ashburton"&&x[1]==="13"),"Ashburton region missing");
 assert.ok(filterData.places.some(x=>x[0]==="Christchurch"&&x[1]==="13"),"Christchurch region missing");
-assert.ok(/src="\/assets\/gardener-search\.js\?v=20261130-links"/.test(gardenerHub),"Client-side gardener search missing");
+assert.ok(/src="\/assets\/gardener-search\.js\?v=20261130-regions"/.test(gardenerHub),"Client-side gardener search missing");
 assert.ok(gardenerHub.includes('href="tel:+64223150813"'),"Dallas independent contact route lost");
 assert.equal(urls.includes(site+"/gardeners/"),gardenerStatus.publishedListings>0,"Empty hub indexing mismatch");
 assert.equal(gardenerHub.includes('name="robots" content="noindex,follow"'),gardenerStatus.publishedListings===0,"Empty directory must be noindex");
@@ -298,6 +299,14 @@ for(const path of ["/","/areas/fendalton/","/guides/native-plants-christchurch/"
   if(!html.includes('<meta name="twitter:image" content="https://'))fail(path+" missing Twitter sharing image");
 }
 const homepage=await readPage("/");
+assert.equal(regions.length,16);
+for(const region of regions){
+ const path="/regions/"+region.slug+"/";
+ assert.ok(urls.includes(site+path)&&homepage.includes('href="'+path+'"'),"Missing regional landing page "+path);
+ const html=await readPage(path);
+ for(const slug of region.plants)assert.ok(html.includes('href="/plants/'+slug+'/"'),"Missing regional plant "+slug);
+ assert.ok(html.includes('href="/gardeners/?area='),"Missing regional search "+path);
+}
 if(homepage.includes("Gardeners Linwood Christchurch | Kiwi Gardeners"))fail("Homepage title still over-focused on Linwood");
 if(!homepage.includes('aria-label="Website credits and related links"'))fail("Footer credits lack organised navigation");
 const privacy=await readPage("/privacy/");

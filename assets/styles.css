@@ -672,3 +672,16 @@ section.provider-profile { padding-block: clamp(1.25rem, 3vw, 2.75rem); }
 @media (max-height: 32rem) {
   .site-header { position: relative; }
 }
+
+.footer-regions {columns:2;column-gap:1rem}
+.footer-regions a {break-inside:avoid}
+.regional-body {display:grid;grid-template-columns:minmax(0,1fr) minmax(15rem,21rem);align-items:start;gap:clamp(1.5rem,5vw,4rem)}
+.regional-body .prose>:first-child {margin-top:0}
+.regional-body .provider-contact {grid-area:auto}
+@media(max-width:48rem){.regional-body{grid-template-columns:minmax(0,1fr)}.regional-body aside{grid-row:1}}
+@media(min-width:951px){.footer-grid{grid-template-columns:1.2fr .85fr 1.4fr 1fr}}
+@media(min-width:421px) and (max-width:720px){.footer-regions{columns:1}}
+.regional-plants{list-style:none;padding-inline-start:0}
+.regional-plants li{display:flex;align-items:flex-start;gap:1rem;margin:1rem 0}
+.regional-plants img{flex:none;border-radius:.4rem;object-fit:cover}
+.regional-plants li p{margin:.25rem 0 0}

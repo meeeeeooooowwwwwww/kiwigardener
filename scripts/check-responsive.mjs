@@ -214,7 +214,8 @@ try {
       const email = await page.locator(".hero-side .hero-contact-method a[href^='mailto:']").getAttribute("href");
       if (call !== "tel:+64223150813") failures.push("Homepage contact-card phone link not configured");
       if (!email?.startsWith("mailto:dallas@kiwigardeners.com")) failures.push("Homepage contact-card email link not configured");
-      if (!(await page.locator('.hero-action-buttons a[href="/services/"]').count())) failures.push("Homepage services button missing");
+      if (!(await page.locator('.hero-action-buttons a[href="/gardeners/"]').count())) failures.push("Homepage directory button missing");
+      if(await page.locator('nav[aria-label="Regional gardening guides"] a').count()!==16)failures.push("Missing homepage regions");
       if (await page.locator(".hero-action-buttons a[href^='tel:']").count()) failures.push("Duplicate phone button remains on homepage");
       for (const width of [390, 1440]) {
         await page.setViewportSize({ width, height: 900 });
