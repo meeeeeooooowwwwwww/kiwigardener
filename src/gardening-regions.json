@@ -1,0 +1,290 @@
+[
+  {
+    "name": "Northland",
+    "slug": "northland",
+    "advice": "For a sheltered Northland garden, start with the difference between an open bank and the shaded ground under trees. Give the bank’s first planting room to shelter a second layer.",
+    "plants": [
+      "coprosma-robusta",
+      "astelia-fragrans"
+    ],
+    "guide": "https://www.nrc.govt.nz/media/sjkntobn/planters-handbook-for-northland-natives.pdf",
+    "council": "Northland Regional Council",
+    "rules": "https://www.nrc.govt.nz/media/uhudlio4/northland-regional-pest-and-marine-pathway-management-plan-2017-2027.pdf",
+    "visit": "Whangārei Quarry Gardens",
+    "garden": "https://www.whangareigardens.org.nz/",
+    "service": {
+      "label": "Whangārei rubbish stations",
+      "url": "https://www.wdc.govt.nz/Services/Rubbish/Rubbish-Stations"
+    }
+  },
+  {
+    "name": "Auckland",
+    "slug": "auckland",
+    "advice": "A coastal Auckland section and a sheltered inland courtyard need different planting plans. Mark where salt wind reaches the garden before choosing a hedge, and reserve deeper shade for understorey plants.",
+    "plants": [
+      "griselinia-littoralis",
+      "astelia-fragrans"
+    ],
+    "guide": "https://www.forestandbird.org.nz/sites/default/files/2020-04/Native%20Plant%20List_0.pdf",
+    "council": "Auckland Council",
+    "rules": "https://new.aucklandcouncil.govt.nz/content/dam/ac/docs/plans/environmental-strategy/rpmp-operational-plan.pdf",
+    "visit": "Auckland Botanic Gardens",
+    "garden": "https://aucklandbotanicgardens.co.nz/visit-us/",
+    "service": {
+      "label": "Watercare watering restrictions for Auckland",
+      "url": "https://www.watercare.co.nz/home/projects-and-updates/water-restrictions"
+    }
+  },
+  {
+    "name": "Waikato",
+    "slug": "waikato",
+    "advice": "Around the Waikato River and its tributaries, watch how far water rises after rain. Put sedges near the damp margin and allow room for taller plants on higher ground.",
+    "plants": [
+      "carex-virgata",
+      "cordyline-australis"
+    ],
+    "guide": "https://www.doc.govt.nz/nature/native-plants/native-plant-restoration/local-planting-guides/ecological-restoration-in-the-waikato/",
+    "council": "Waikato Regional Council",
+    "rules": "https://www.waikatoregion.govt.nz/services/publications/rpmp-2022-2032/",
+    "visit": "Hamilton Gardens",
+    "garden": "https://hamiltongardens.co.nz/plan-your-visit-to-hamilton-gardens",
+    "service": {
+      "label": "Hamilton waste drop-off options",
+      "url": "https://hamilton.govt.nz/fight-the-landfill/where-can-i-take-my-excess-waste"
+    }
+  },
+  {
+    "name": "Bay of Plenty",
+    "slug": "bay-of-plenty",
+    "advice": "On an exposed coastal section, establish shelter before filling the garden with taller shrubs. Inland around Rotorua, check where cold air pools before buying frost-sensitive plants.",
+    "plants": [
+      "phormium-tenax",
+      "pittosporum-tenuifolium"
+    ],
+    "guide": "https://www.boprc.govt.nz/media/29152/LandManagement-090526-Factsheet12.pdf",
+    "council": "Bay of Plenty Regional Council",
+    "rules": "https://www.boprc.govt.nz/environment/pests/pest-plants/",
+    "visit": "Te Puna Quarry Park",
+    "garden": "https://www.westernbay.govt.nz/recreation/walking-tracks-and-trails/te-puna-quarry-park",
+    "service": {
+      "label": "Tauranga transfer station acceptance guide",
+      "url": "https://www.tauranga.govt.nz/services/rubbish-and-recycling/transfer-and-recycling-stations/what-can-i-take-to-the-transfer-and-recycling-station"
+    }
+  },
+  {
+    "name": "Gisborne",
+    "slug": "gisborne",
+    "advice": "For a streamside planting in Tairāwhiti, mark the wet toe of the bank separately from its drier upper slope. Allow a path for maintenance while young plants establish.",
+    "plants": [
+      "carex-secta",
+      "coprosma-robusta"
+    ],
+    "guide": "https://www.gdc.govt.nz/__data/assets/pdf_file/0013/8032/streamside-planting-guide.pdf",
+    "council": "Gisborne District Council",
+    "rules": "https://www.gdc.govt.nz/environment/reports-and-publications/regional-pest-management-plan",
+    "visit": "Eastwoodhill Arboretum",
+    "garden": "https://www.eastwoodhill.org.nz/service/visitor-information/",
+    "service": {
+      "label": "Gisborne transfer stations",
+      "url": "https://www.gdc.govt.nz/services/recycling-and-rubbish/transfer-stations"
+    }
+  },
+  {
+    "name": "Hawke’s Bay",
+    "slug": "hawkes-bay",
+    "advice": "In Hawke’s Bay, plan watering for the first summer before planting a dry bank. Keep moisture-loving sedges for ground that stays damp when the rest of the garden dries out.",
+    "plants": [
+      "carex-secta",
+      "sophora-microphylla"
+    ],
+    "guide": "https://www.hbrc.govt.nz/assets/Document-Library/Land-Management/Riparian-Planting-Guide.pdf",
+    "council": "Hawke’s Bay Regional Council",
+    "rules": "https://www.hbrc.govt.nz/environment/pest-control/pest-plants/",
+    "visit": "Osmanthus Garden, Hastings",
+    "garden": "https://www.hawkesbaynz.nz/visit/us/osmanthus-garden",
+    "service": {
+      "label": "Hastings transfer stations",
+      "url": "https://www.hastingsdc.govt.nz/services/rubbish-and-recycling/transfer-stations/"
+    }
+  },
+  {
+    "name": "Taranaki",
+    "slug": "taranaki",
+    "advice": "A sheltered New Plymouth garden and an exposed foothill section call for different shelter. Check drainage after heavy rain and give young broadleaf trees shelter from drying wind.",
+    "plants": [
+      "griselinia-littoralis",
+      "pseudopanax-arboreus"
+    ],
+    "guide": "https://www.trc.govt.nz/council/plans-and-reports/guidelines-and-information/biodiversity-guides",
+    "council": "Taranaki Regional Council",
+    "rules": "https://www.trc.govt.nz/council/plans-and-reports/strategy-policy-and-plans/regional-pest-management-plan-and-trc-biosecurity-strategy?url=council%2Fplans-and-reports%2Fstrategy-policy-and-plans%2Fregional-pest-management-plan-and-trc-biosecurity-strategy%2F",
+    "visit": "Pukeiti",
+    "garden": "https://www.trc.govt.nz/gardens/pukeiti",
+    "service": {
+      "label": "New Plymouth transfer stations",
+      "url": "https://www.npdc.govt.nz/zero-waste/recycling-and-rubbish-collection/transfer-stations/"
+    }
+  },
+  {
+    "name": "Manawatū-Whanganui",
+    "slug": "manawatu-whanganui",
+    "advice": "On the Manawatū floodplain, identify the parts of the garden that hold winter water. Compare those areas with a sloping or wind-exposed Whanganui site before choosing plants.",
+    "plants": [
+      "phormium-tenax",
+      "carex-virgata"
+    ],
+    "guide": "https://www.horizons.govt.nz/environment/land/plant-in-our-region",
+    "council": "Horizons Regional Council",
+    "rules": "https://www.horizons.govt.nz/your-council/plans-and-strategies/regional-pest-management-plan",
+    "visit": "Victoria Esplanade",
+    "garden": "https://www.pncc.govt.nz/Parks-recreation/Parks-and-reserves/Victoria-Esplanade",
+    "service": {
+      "label": "Palmerston North green waste recycling",
+      "url": "https://www.pncc.govt.nz/Services/Rubbish-and-recycling/Palmy-recycling/Green-waste-recycling"
+    }
+  },
+  {
+    "name": "Wellington",
+    "slug": "wellington",
+    "advice": "A Cook Strait-facing bank can be dry and wind-exposed even when a nearby gully is damp. Establish low shelter on the exposed side and keep shade-loving foliage behind it.",
+    "plants": [
+      "phormium-cookianum",
+      "astelia-fragrans"
+    ],
+    "guide": "https://www.gw.govt.nz/document/16592/wellington-regional-native-plant-guide/",
+    "council": "Greater Wellington",
+    "rules": "https://www.gw.govt.nz/environment/pest-management/pest-plants/",
+    "visit": "Wellington Botanic Garden ki Paekākā",
+    "garden": "https://www.wellingtonnz.com/visit/see-and-do/wellington-botanic-garden-ki-paekaka",
+    "service": {
+      "label": "Greater Wellington water takes and bores",
+      "url": "https://www.gw.govt.nz/your-region/resource-consents/water-takes-and-bores/"
+    }
+  },
+  {
+    "name": "Tasman",
+    "slug": "tasman",
+    "advice": "Tasman’s council lists are organised by ecological district. Choose the list for your part of the region before ordering plants for a Waimea Plains property or a Golden Bay hillside.",
+    "plants": [
+      "cordyline-australis",
+      "pittosporum-tenuifolium"
+    ],
+    "guide": "https://www.tasman.govt.nz/my-region/environment/environmental-management/biodiversity/native-plant-restoration-lists",
+    "council": "Tasman District Council",
+    "rules": "https://www.tasman.govt.nz/my-region/environment/environmental-management/pests-and-weeds",
+    "visit": "Washbourn Gardens, Richmond",
+    "garden": "https://www.nelsontasman.nz/scenic-attractions/washbourn-gardens/",
+    "service": {
+      "label": "Tasman water supply restrictions",
+      "url": "https://www.tasman.govt.nz/my-property/water/water-supply/current-water-restrictions"
+    }
+  },
+  {
+    "name": "Nelson",
+    "slug": "nelson",
+    "advice": "On Nelson’s hills, separate sunny, drying slopes from shaded gullies. Use the local hill-country planting list to choose a first layer of shrubs before adding understorey plants.",
+    "plants": [
+      "coprosma-robusta",
+      "pittosporum-eugenioides"
+    ],
+    "guide": "https://www.doc.govt.nz/nature/native-plants/native-plant-restoration/local-planting-guides/ecological-restoration-in-nelson-marlborough/",
+    "council": "Nelson City Council",
+    "rules": "https://www.nelson.govt.nz/6environment/biosecurity/pests",
+    "visit": "Queen’s Gardens",
+    "garden": "https://www.nelson.govt.nz/5community/2recreation/parks-and-open-spaces/2parks-and-reserves/see-nelson-city-parks-and-reserves/queens-garden",
+    "service": {
+      "label": "Nelson green waste drop-off",
+      "url": "https://www.nelson.govt.nz/2services/41rubbish/nelson-waste-recovery-centre/nwrc-greenwaste"
+    }
+  },
+  {
+    "name": "Marlborough",
+    "slug": "marlborough",
+    "advice": "A dry South Marlborough garden needs a different palette from a sheltered Marlborough Sounds gully. Check aspect and summer soil moisture before matching plants to the council’s planting zone.",
+    "plants": [
+      "sophora-microphylla",
+      "pittosporum-tenuifolium"
+    ],
+    "guide": "https://www.marlborough.govt.nz/environment/biodiversity/biodiversity-publications-and-reports/planting-guide-south-marlborough",
+    "council": "Marlborough District Council",
+    "rules": "https://www.marlborough.govt.nz/environment/biosecurity/regional-pest-management-plan/accessing-the-rpmp",
+    "visit": "Pollard Park",
+    "garden": "https://marlboroughnz.com/explore-marlborough/plan-stay/gardens/pollard-park/",
+    "service": {
+      "label": "Marlborough green waste disposal",
+      "url": "https://www.marlborough.govt.nz/services/recycling-and-waste/recycling/greenwaste"
+    }
+  },
+  {
+    "name": "West Coast",
+    "slug": "west-coast",
+    "advice": "After rain on the West Coast, distinguish a damp bed from one that stays under water. Match wet-ground sedges to the margin and leave space around large flax clumps for access.",
+    "plants": [
+      "carex-secta",
+      "phormium-tenax"
+    ],
+    "guide": "https://www.dairynz.co.nz/environment/waterbodies-and-wetlands/riparian-planting/",
+    "council": "West Coast Regional Council",
+    "rules": "https://www.wcrc.govt.nz/environment/biosecurity-2/pest-plants",
+    "visit": "West Coast Treetop Walk, Hokitika",
+    "garden": "https://treetopsnz.com/",
+    "service": {
+      "label": "Grey District waste management centres",
+      "url": "https://www.greydc.govt.nz/06your-home/e-refuse-and-recycling/f-disposal-centres"
+    }
+  },
+  {
+    "name": "Canterbury",
+    "slug": "canterbury",
+    "advice": "On the Canterbury Plains, check both summer dryness and winter frost. In Christchurch, a wet lowland garden, a coastal section and a sunny Port Hills slope each need a different shortlist.",
+    "plants": [
+      "carex-secta",
+      "sophora-prostrata"
+    ],
+    "guide": "https://www.doc.govt.nz/globalassets/documents/conservation/native-plants/motukarara-nursery/canterbury-plains-plant-communities-book-full.pdf",
+    "council": "Environment Canterbury",
+    "rules": "https://www.ecan.govt.nz/pest-search?ManagementApproach=National+Pest+Plant+Accord",
+    "visit": "Christchurch Botanic Gardens",
+    "garden": "https://www.ccc.govt.nz/parks-and-gardens/christchurch-botanic-gardens",
+    "service": {
+      "label": "Christchurch EcoDrop stations",
+      "url": "https://ccc.govt.nz/services/rubbish-and-recycling/ecodrops"
+    }
+  },
+  {
+    "name": "Otago",
+    "slug": "otago",
+    "advice": "An exposed Dunedin garden and a Central Otago frost pocket present different challenges. Check wind exposure, frost and summer irrigation before taking a coastal planting list inland.",
+    "plants": [
+      "phormium-cookianum",
+      "sophora-microphylla"
+    ],
+    "guide": "https://www.orc.govt.nz/environment/maps-and-data",
+    "council": "Otago Regional Council",
+    "rules": "https://www.orc.govt.nz/environment/biosecurity-and-pests",
+    "visit": "Dunedin Botanic Garden",
+    "garden": "https://www.dunedinnz.com/visit/see-and-do/tours/activities/dunedin-botanic-garden",
+    "service": {
+      "label": "Dunedin transfer stations",
+      "url": "https://www.dunedin.govt.nz/services/rubbish-and-recycling/green-island-landfill-and-transfer-stations"
+    }
+  },
+  {
+    "name": "Southland",
+    "slug": "southland",
+    "advice": "On a Southland stream margin, note where the soil stays wet and where machinery or foot access is needed. Leave room for mature tussocks and avoid shading small sedges with taller plants.",
+    "plants": [
+      "carex-secta",
+      "cordyline-australis"
+    ],
+    "guide": "https://www.southlandcommunitynursery.org.nz/restoring-your-patch/know-your-patch/riparian-zones/riparian-planting-list/",
+    "council": "Environment Southland",
+    "rules": "https://www.es.govt.nz/environment/biosecurity-and-biodiversity/pest-animals-and-weeds",
+    "visit": "Queens Park, Invercargill",
+    "garden": "https://www.icc.govt.nz/parks-recreation/01-parks-and-reserves/1-queens-park",
+    "service": {
+      "label": "Invercargill transfer stations",
+      "url": "https://www.icc.govt.nz/services/rubbish-recycling/transfer-stations-and-recycling-centres"
+    }
+  }
+]
