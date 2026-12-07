@@ -452,7 +452,7 @@ const generateSite = function generateSite(){
 const files = generateSite();
 await rm("dist",{force:true,recursive:true});
 for (const [path,body] of Object.entries(files)) { await mkdir(dirname("dist/"+path),{recursive:true}); await writeFile("dist/"+path,body,"utf8"); }
-for (const path of ["assets/styles.css","assets/favicon.svg","assets/kiwi-favicon-v2.svg","assets/dallas-timpson-portrait.webp","assets/kiwi-gardeners-logo.svg","assets/green-waste.svg","assets/cleared-section.svg","assets/contact.js","assets/analytics.js","assets/image-fallback.js","assets/plant-search.js","assets/gardener-search.js","assets/gardener-email-reveal.js","assets/gardener-public-phone.js","_headers"]) { await mkdir(dirname("dist/"+path),{recursive:true}); await copyFile(path,"dist/"+path); }
+for (const path of ["assets/styles.css","assets/favicon.svg","assets/kiwi-favicon-v2.svg","assets/dallas-timpson-portrait.webp","assets/maintained-lawn.webp","assets/kiwi-gardeners-logo.svg","assets/green-waste.svg","assets/cleared-section.svg","assets/contact.js","assets/analytics.js","assets/image-fallback.js","assets/plant-search.js","assets/gardener-search.js","assets/gardener-email-reveal.js","assets/gardener-public-phone.js","_headers"]) { await mkdir(dirname("dist/"+path),{recursive:true}); await copyFile(path,"dist/"+path); }
 await copyFile("assets/styles.css","dist"+stylesheetUrl);
 for (const path of ["green-waste-removal.jpg","rubbish-removal.jpg"]) await copyFile(path,"dist/"+path);
 await writeIconSet("dist");

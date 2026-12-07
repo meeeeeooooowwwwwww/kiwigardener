@@ -337,12 +337,13 @@ for(const path of ["/guides/christchurch-garden-soils/","/areas/fendalton/","/gu
  if(html.includes('class="path-index"'))fail(path+" duplicates the native ordered-list numbering");
 }
 // The local-area directory must show a photograph on every one of its 22 suburb cards.
+if (!(await stat("dist/assets/maintained-lawn.webp")).size) fail("Missing maintained lawn feature image");
 const areaDirectory=await readPage("/areas/");
 const areaCards=[...areaDirectory.matchAll(/<a class="card" href="\/areas\/([^/]+)\/"[^>]*>([\s\S]*?)<h3>/g)];
 if(areaCards.length!==22)fail("Areas hub expected 22 unique location cards, found "+areaCards.length);
 for(const [,slug,opening] of areaCards){
   if(!opening.includes('class="card-image"'))fail("/areas/"+slug+"/ has no real photo");
-  if(!opening.includes('data-fallback-src="https://images.unsplash.com/'))fail("/areas/"+slug+"/ has no reliable photo fallback");
+  if(!opening.includes('data-fallback-src="/assets/maintained-lawn.webp"') && !opening.includes('data-fallback-src="https://images.unsplash.com/'))fail("/areas/"+slug+"/ has no reliable photo fallback");
   if(opening.includes('class="number"'))fail("/areas/"+slug+"/ still has a number-only placeholder");
 }
 const photoFallback=await readFile("dist/assets/image-fallback.js","utf8");
